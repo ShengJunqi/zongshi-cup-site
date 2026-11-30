@@ -7,12 +7,18 @@
 <link rel="icon" type="image/svg+xml" href="assets/zongshi-logo.svg">
 <link rel="stylesheet" href="assets/site-brand.css">
 <style>
-  .credit-notice { padding: clamp(16px, 3vw, 28px); border: 1px solid #746245; border-inline-start: 4px solid #e9c17c; border-radius: 8px; background: #151d24; scroll-margin-top: 5rem; }
-  .credit-notice h2 { margin-top: 0; color: #f0ce95; }
-  .credit-notice h3 { margin: .9rem 0 .35rem; font-size: 1.08rem; }
-  .credit-notice p { margin: .35rem 0 .55rem; }
-  .credit-notice article + article { margin-top: 1rem; padding-top: .45rem; border-top: 1px solid #35414b; }
-  .credit-notice .credit-references { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  .credit-notice { margin: 1.5rem 0 2rem; padding: clamp(18px, 4vw, 38px); border: 1px solid #786244; border-inline-start: 4px solid #edc985; border-radius: 12px; background: radial-gradient(ellipse at top left, #30271f, #151d24 63%); scroll-margin-top: 5rem; }
+  .credit-notice h2 { margin: 0 0 .6rem; color: #f5d49a; font-size: clamp(1.6rem, 3.6vw, 2.75rem); line-height: 1.2; }
+  .credit-notice p { margin: .45rem 0 .65rem; }
+  .credit-notice .credit-pain { color: #faf4e8; font-size: clamp(1.06rem, 2.3vw, 1.38rem); }
+  .credit-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; margin: 1.2rem 0; }
+  .credit-cases article { min-width: 0; padding: .9rem 1rem; border: 1px solid #42505b; border-radius: 8px; background: #182129; }
+  .credit-cases .case-school { margin: 0 0 .4rem; color: #e9c17c; font-size: .92rem; }
+  .credit-cases h3 { margin: 0 0 .4rem; font-size: 1.08rem; line-height: 1.4; }
+  .credit-notice details { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid #54616a; }
+  .credit-notice summary { cursor: pointer; color: #edc985; font-weight: 650; }
+  .credit-notice details li + li { margin-top: .65rem; }
+  #credit-steps { scroll-margin-top: 5rem; }
 </style>
 </head><body>
 <a class="skip" href="#main">跳到正文</a>
@@ -26,36 +32,52 @@
     <a class="button gold" href="https://www.natcourse.com/" rel="external noreferrer">NAT 暑校官网</a>
     <a class="button outline" href="https://www.natcourse.com/pages/sign/index.html" rel="external noreferrer">官方申报流程</a>
   </div>
+  <section class="partner-checklist credit-notice" id="credit-notice" aria-labelledby="credit-notice-title">
+    <h2 id="credit-notice-title">注意｜高中都学过了，大一还得再上一遍？</h2>
+    <p class="credit-pain"><strong>微积分 I、II 没抵掉，想上的专业课也可能得往后排。</strong></p>
+    <p>等到选课才发现先修没过，可能就要空出一个学期补课。大学写作也一样，读过 IB English B 或 A-Level 英语，仍可能要做分级或再修 First-Year Writing。</p>
+    <div class="credit-cases">
+      <article>
+        <p class="case-school">波士顿大学 · 写作</p>
+        <h3>全英文高中毕业，还可能要分级</h3>
+        <p>提交过托福等英语成绩的国际新生，修 CAS WR 写作课前要做分级。读过全英文高中也一样。分到哪一级，会影响你先上哪门写作课。</p>
+      </article>
+      <article>
+        <p class="case-school">MIT · AP 微积分</p>
+        <h3>AP Calculus AB 考 5 分，也没直接抵掉微积分 I</h3>
+        <p>AB 满分可以进加速微积分序列，还是要上课。想靠 AP 成绩直接抵掉 Calculus I，MIT 的政策列的是 BC 考 5 分。</p>
+      </article>
+      <article>
+        <p class="case-school">UC San Diego · IB 与 A-Level</p>
+        <h3>IB 数学 SL 考 7 分，微积分还是得查</h3>
+        <p>UC San Diego 的 IB 数学 SL 没有对应微积分抵免。有些成绩能抵第一门，第二门还要看课号。A-Level 数学也要按考试和目标课号查。</p>
+      </article>
+    </div>
+    <p><strong>拿到 offer 就查课号，别等开学选课才发现。</strong> 想给大一的专业课留位置，可以先把想抵的课号和暑课大纲交给本校审。</p>
+    <p><a class="textlink" href="#credit-steps">看 NAT 怎么协助准备审课</a></p>
+    <details>
+      <summary>展开各校官方规则和适用条件</summary>
+      <ul>
+        <li>波士顿大学的写作分级针对有英语能力考试成绩记录、准备修 CAS WR 课的国际新生。<a class="textlink" href="https://www.bu.edu/writingprogram/curriculum/placement/placement-faqs/" rel="external noreferrer">BU 写作分级</a></li>
+        <li>MIT 的 AB 5 分允许选 18.01A 加速课。BC 5 分可拿到 18.01（Calculus I）学分。<a class="textlink" href="https://firstyear.mit.edu/academics-exploration/general-institute-requirements-girs/science-core/" rel="external noreferrer">MIT 微积分政策</a></li>
+        <li>UC San Diego 给 IB 数学 AA HL 5–7 分对应 MATH 20A 和 MATH 10B。走 MATH 20 系列的学生应单独查 20B。A-Level 对应课号由校方审核。<a class="textlink" href="https://mathtesting.ucsd.edu/placement/exams.html" rel="external noreferrer">UC San Diego 抵免表</a></li>
+        <li>UC Berkeley 的入门写作考试清单在 IB 英语里只列 English A。A-Level 英语也未列入该清单。<a class="textlink" href="https://writing.berkeley.edu/requirements" rel="external noreferrer">UC Berkeley 写作要求</a></li>
+      </ul>
+    </details>
+  </section>
   <div class="feature-row">
     <article><h2>高三毕业后</h2><p>确定大学和专业后，可以拿暑课大纲问学校，能否抵掉某门基础先修。确认可抵、修完取得学分后，有机会更早选后续专业课。</p></article>
     <article><h2>大学在读期间</h2><p>可以比较校内暑课和校外课程，把学校认可的一门通识或先修课安排到暑假。</p></article>
   </div>
   <section class="partner-checklist" aria-labelledby="credit-steps">
-    <h2 id="credit-steps">转学分怎么走</h2>
+    <h2 id="credit-steps">暑修减负，前路从容</h2>
+    <p>NAT 项目手册把核对课程和寄送成绩单列在同一条流程里。已经定了大学，或者正在读大一，都可以从一门想抵的先修课开始。</p>
     <ol>
-      <li>先明确想抵的本校课号，向 NAT 索取对应课程大纲。</li>
-      <li>请本校确认能否抵指定课程、最低成绩要求，以及是否计入本校 GPA。</li>
-      <li>按认可的课程修读，完成后通过官方成绩单申请转学分。</li>
+      <li><strong>选课。</strong>带上本校课号，向 NAT 获取对应暑课的课程大纲。</li>
+      <li><strong>审课。</strong>让本校确认能抵的课号、最低成绩和专业先修要求，再安排修读。</li>
+      <li><strong>交成绩单。</strong>修完并达到要求后，通过官方成绩单申请转学分。</li>
     </ol>
-    <a class="textlink" href="https://www.natcourse.com/pages/tuition/index.html" rel="external noreferrer">NAT 学费与退款须知</a>
-  </section>
-  <section class="partner-checklist credit-notice" id="credit-notice" aria-labelledby="credit-notice-title">
-    <h2 id="credit-notice-title">注意｜高中学过的课，大学仍可能要再修</h2>
-    <article>
-      <h3>大学写作</h3>
-      <p>许多美国大学要求本科生完成写作课，常见名称是 <strong>First-Year Writing</strong> 或 <strong>English Composition</strong>。读过 <strong>IB English B</strong> 或 <strong>A-Level 英语</strong>，入学后仍可能需要参加写作分级或另修写作课。</p>
-      <p>以 UC Berkeley 为例，入门写作的 IB 考试选项只列 English A，A-Level 英语也未列入考试清单。</p>
-      <p class="credit-references"><a class="textlink" href="https://writing.berkeley.edu/requirements" rel="external noreferrer">UC Berkeley 写作要求</a></p>
-    </article>
-    <article>
-      <h3>微积分 I 和 II</h3>
-      <p><strong>IB 数学</strong>能抵哪门课，要看 HL 或 SL、考试科目和成绩。有的学校只抵 Calculus I，有的情况下两门都抵不了。比如 UC Berkeley 的 Rausser 学院，IB 数学 AA HL 考 5 或 6 分可抵第一门，7 分可同时抵第一、第二门。</p>
-      <p><strong>AP 微积分和 A-Level 数学</strong>也要核对能抵的具体课号。如果没抵掉专业要求的先修课，即使高中学过类似内容，大学仍可能要再修一遍。</p>
-      <p class="credit-references">
-        <a class="textlink" href="https://nature.berkeley.edu/ap-ib-level-exam-equivalency-chart" rel="external noreferrer">UC Berkeley Rausser 学院抵免表</a>
-        <a class="textlink" href="https://mathtesting.ucsd.edu/placement/exams.html" rel="external noreferrer">UC San Diego 微积分抵免表</a>
-      </p>
-    </article>
+    <p><a class="textlink" href="https://www.natcourse.com/pages/sign/index.html" rel="external noreferrer">NAT 官方申报流程</a> · <a class="textlink" href="https://www.natcourse.com/pages/tuition/index.html" rel="external noreferrer">NAT 学费与退款须知</a></p>
   </section>
 </div></main>
 <footer class="foot"><div><b>宗师杯</b><span>学生自办 · 王者荣耀国服</span></div>
