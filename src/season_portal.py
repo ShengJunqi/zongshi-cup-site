@@ -11,14 +11,14 @@ NAV = (
 
 def brand_assets(prefix=""):
     return (
-        f'<link rel="icon" href="{prefix}favicon.ico">\n'
+        f'<link rel="icon" type="image/svg+xml" href="{prefix}assets/zongshi-logo.svg">\n'
         f'<link rel="stylesheet" href="{prefix}assets/site-brand.css">'
     )
 
 
 def brand_image(prefix="", size=36):
     return (
-        f'<img class="site-logo" src="{prefix}assets/bilibili-avatar.webp" '
+        f'<img class="site-logo" src="{prefix}assets/zongshi-logo.svg" '
         f'width="{size}" height="{size}" alt="">'
     )
 

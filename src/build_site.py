@@ -710,7 +710,7 @@ function copyLink(){{
 html{{background:#0a0d14}}body{{width:720px;height:960px;zoom:1.5;overflow:hidden;position:relative;background:radial-gradient(110% 60% at 50% 0%,#2b2312 0%,#0a0d14 60%) no-repeat,#0a0d14;color:#eef1f6;font-family:"Microsoft YaHei","Noto Sans SC",sans-serif;padding:46px 48px;display:flex;flex-direction:column}}
 .top{{display:flex;align-items:center;justify-content:space-between}}
 .brand{{display:flex;align-items:center;gap:14px}}
-.seal{{width:58px;height:58px;border:3px solid #e8a832;border-radius:12px;display:grid;place-items:center;font:700 28px/1 "STKaiti","KaiTi",serif;color:#e8a832}}
+.brand .site-logo{{flex:none}}
 .brand b{{font-size:30px;letter-spacing:4px;display:block;line-height:1.1}}
 .brand span{{font-size:14px;color:#aab1c2;letter-spacing:1px}}
 .tag{{font-size:13px;color:#e8a832;border:1px solid rgba(232,168,50,.5);border-radius:999px;padding:5px 12px;white-space:nowrap}}
@@ -732,11 +732,11 @@ h1{{font-size:52px;letter-spacing:2px;line-height:1.1}}
 .foot{{position:absolute;left:48px;right:48px;bottom:34px;padding-top:10px;border-top:none;font-size:12.5px;color:#aab1c2;line-height:1.8}}
 .foot b{{color:#e8a832;font-weight:600}}
 .qr{{width:120px;height:120px;border:1px dashed #263044;border-radius:10px;display:grid;place-items:center;text-align:center;font-size:11px;color:#aab1c2;line-height:1.5}}
-</style><link rel="icon" type="image/x-icon" sizes="32x32" href="favicon.ico"/>
+</style><link rel="icon" type="image/svg+xml" href="assets/zongshi-logo.svg">
 </head>
 <body>
 <div class="top">
-  <div class="brand"><div class="seal">宗</div><div><b>宗师杯</b><span>学生自己组的擂台</span></div></div>
+  <div class="brand">{brand_image(size=58)}<div><b>宗师杯</b><span>学生自己组的擂台</span></div></div>
   <div class="tag">M1 样板 · 非正式海报</div>
 </div>
 <div class="player">
