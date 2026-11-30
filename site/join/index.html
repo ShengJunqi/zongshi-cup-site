@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="./entry.css">
   <link rel="stylesheet" href="../assets/site-brand.css">
-  <script defer src="./registration.js"></script>
+  <script type="module" src="./registration.js?v=2"></script>
 </head>
 <body>
   <header class="topbar"><div class="topbar-in">
@@ -25,53 +25,145 @@
   <main class="entry-wrap">
     <header class="hero"><h1>宗师杯报名网站</h1>
       <p class="lead">《王者荣耀》国服 5v5。个人可以报名找队，整队可以由队长建队，再邀请队员加入。</p>
-      <a href="#prepare">提交遇到网络问题？先保存报名资料</a>
+      <div class="entry-shortcuts"><a href="../market.html">去选手市场找队</a><a href="#account-title">已有回执，打开我的报名</a></div>
     </header>
     <section aria-labelledby="enroll-title" id="enroll" class="entry-card">
       <h2 id="enroll-title">个人与队伍报名</h2>
-      <p>选择你的报名方式。只有你点击提交时，填写的信息才会发给赛务。</p>
+      <p id="market-intent" class="entry-tip" hidden></p>
       <form id="entry-form" hidden>
         <fieldset><legend>报名方式</legend><div class="entry-routes">
-          <label><input type="radio" name="route" value="solo" checked>个人报名<small>赛务协助组队</small></label>
-          <label><input type="radio" name="route" value="captain">队长建队<small>回执中附队员入队码</small></label>
-          <label><input type="radio" name="route" value="member">队员加入<small>使用队长提供的入队码</small></label>
+          <label><input type="radio" name="route" value="solo" checked>个人找队<small>报名后可申请正在招人的队伍</small></label>
+          <label><input type="radio" name="route" value="captain">队长建队<small>队伍还没凑齐也可以建队</small></label>
+          <label><input type="radio" name="route" value="member">凭码入队<small>已有队长给你的入队码</small></label>
         </div></fieldset>
-        <label>比赛昵称或姓名<input name="name" required maxlength="36" autocomplete="off"></label>
-        <label>一种联系方式<input name="contact" required maxlength="96" placeholder="微信或可收私信的账号" autocomplete="off"></label>
-        <label id="team-name" hidden>队名<input name="teamName" maxlength="40" autocomplete="off"></label>
-        <label id="team-code" hidden>队长提供的入队码<input name="joinCode" maxlength="24" autocomplete="off"></label>
+        <div class="entry-grid">
+          <label>学校<input name="school" required maxlength="80" placeholder="填写你现在就读的学校" autocomplete="organization"></label>
+          <label>年级<select name="year" required>
+            <option value="">请选择</option><option>高一</option><option>高二</option><option>高三</option>
+            <option>大学预科</option><option>大一</option><option>大二</option><option>大三</option>
+            <option>大四及以上</option><option>研究生</option><option>其他</option>
+          </select></label>
+          <label>你的比赛昵称<input name="name" required maxlength="36" autocomplete="off"></label>
+          <label>年龄（周岁）<input name="age" type="number" required min="1" max="120" step="1" inputmode="numeric"></label>
+        </div>
+        <fieldset id="captain-fields" class="entry-group" hidden disabled>
+          <legend>队伍名单</legend>
+          <label>队名<input name="teamName" maxlength="40" autocomplete="off"></label>
+          <p class="entry-note">你的昵称自动算作第一位首发。其他人本人凭码加入后，会在队伍页显示为「已加入」。</p>
+          <div id="first-roster"></div>
+        </fieldset>
+        <fieldset id="member-fields" class="entry-group" hidden disabled>
+          <legend>入队信息</legend>
+          <div class="entry-grid">
+            <label>队长给你的入队码<input name="joinCode" maxlength="24" autocomplete="off" autocapitalize="characters"></label>
+            <label>参赛身份<select name="seat"><option value="starter">首发</option><option value="reserve">替补</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset class="entry-group"><legend>游戏资料</legend>
+          <div class="entry-grid">
+            <label>国服区服<select name="region" required><option value="">请选择</option><option>微信区</option><option>QQ区</option></select></label>
+            <label>游戏 ID<input name="gameId" required maxlength="64" placeholder="游戏名片上的账号 ID" autocomplete="off"></label>
+            <label>当前段位<input name="rank" required maxlength="32" placeholder="如星耀 II。未打可填未定级" autocomplete="off"></label>
+            <label>当前分数或星数<input name="score" required maxlength="24" placeholder="如 23 星、1420 分或未定级" autocomplete="off"></label>
+            <label>主打分路<select name="primary" data-lanes required><option value="">请选择</option></select></label>
+            <label>次打分路<select name="secondary" data-lanes><option value="">选填</option></select></label>
+          </div>
+          <label>一种联系方式<input name="contact" required maxlength="96" placeholder="微信号或可收私信的站内账号" autocomplete="off"></label>
+        </fieldset>
+        <fieldset class="entry-group" id="nat-options" hidden disabled>
+          <legend>NAT 暑校意向（选填）</legend>
+          <div id="nat-group" hidden>
+            <label>愿意加入 NAT 暑校红包群吗？
+              <select name="natGroup"><option value="">暂不填</option><option value="yes">是</option><option value="no">否</option></select>
+            </label>
+          </div>
+          <div id="nat-credit" hidden>
+            <label>有校外课程换学分的需求吗？
+              <select name="natCredits"><option value="">暂不填</option><option value="yes">有</option><option value="no">没有</option><option value="unsure">还不确定</option></select>
+            </label>
+          </div>
+          <p class="entry-note">选择只记录给赛务，可凭回执修改。赛事报名照常处理。</p>
+        </fieldset>
         <div class="entry-actions"><button class="entry-primary" id="submit-entry">提交给赛务</button>
-          <button class="entry-secondary" id="copy-draft" type="button">复制待提交摘要</button></div>
-        <p class="entry-note">正式收件成功后会显示私人回执。若网络中断，本标签页会暂存刚才提交的资料，方便重试。仅复制摘要时，资料不会发送给赛务。</p>
+          <button class="entry-secondary" id="copy-draft" type="button">复制待提交资料</button>
+          <button class="entry-secondary" id="download-draft" type="button">下载报名草稿</button>
+          <button class="entry-secondary" id="cancel-edit" type="button" hidden>返回我的报名</button></div>
+        <p class="entry-note">报名资料交给赛务处理。正式收件成功后，这里会显示私人回执。草稿可留在本机或私下交给赛务核对。</p>
       </form>
-      <noscript><p>可打开独立报名网站填写。</p></noscript>
+      <noscript><p>请开启 JavaScript 使用报名表。也可从下方官方账号查看报名通知。</p></noscript>
       <p id="entry-result" role="status" aria-live="polite"></p>
       <div id="receipt-panel" hidden><label><span id="receipt-label">私人查询码</span><input id="receipt" readonly autocomplete="off"></label>
         <div class="entry-actions"><button id="copy-key" class="entry-secondary" type="button">复制查询码</button>
+          <button id="edit-entry" class="entry-secondary" type="button" hidden>修改选手资料</button>
           <button id="new-entry" class="entry-secondary" type="button">为另一位选手开始报名</button></div>
         <p id="team-result" class="entry-note"></p>
       </div>
       <div id="clipboard-box" hidden><label>长按选择并复制<textarea id="clipboard-text" readonly></textarea></label></div>
-      <p class="entry-note"><a data-official="enroll" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#enroll">打开独立报名网站</a></p>
+    </section>
+    <section aria-labelledby="my-team-title" id="my-team" class="entry-card" hidden>
+      <h2 id="my-team-title">我的队伍</h2>
+      <div id="team-members" aria-live="polite"></div>
+      <details id="team-roster-settings"><summary>编辑预填名单和招募要求</summary>
+        <form id="recruit-form"><div id="manage-roster"></div><button class="entry-primary">保存队伍设置</button></form>
+      </details>
+      <h3>入队申请</h3>
+      <div id="incoming-applications"></div>
+      <p id="roster-result" role="status" aria-live="polite"></p>
+    </section>
+    <section aria-labelledby="find-team-title" id="find-team" class="entry-card" hidden>
+      <h2 id="find-team-title">找队或入队</h2>
+      <div id="selected-application" hidden>
+        <p id="selected-application-text"></p><button id="apply-selected" type="button" class="entry-primary">向这支队伍提交入队申请</button>
+      </div>
+      <p><a href="../market.html">浏览选手市场</a></p>
+      <div id="sent-applications"></div>
+      <form id="join-existing">
+        <div class="entry-grid">
+          <label>队长给你的入队码<input name="joinCode" minlength="24" maxlength="24" required autocomplete="off"></label>
+          <label>参赛身份<select name="seat"><option value="starter">首发</option><option value="reserve">替补</option></select></label>
+        </div>
+        <button class="entry-secondary">凭码加入队伍</button>
+      </form>
+      <p id="join-result" role="status" aria-live="polite"></p>
     </section>
     <section aria-labelledby="prepare-title" id="prepare" class="entry-card">
-      <h2 id="prepare-title">如果正式报名页打不开</h2>
+      <h2 id="prepare-title">如果暂时提交不了</h2>
       <p>可以先在本站准备报名信息和北京时间空档，再复制报名摘要或导出待提交文件。已在宗师杯活动群的同学可以私下交给赛务核对。首次参赛的同学也可以通过宗师杯官方 B 站主页查看通知、联系赛务。</p>
       <a id="open-draft" class="entry-secondary" href="./prepare.html">准备资料与可打时段</a>
       <p class="entry-note"><a href="https://space.bilibili.com/486709734" rel="external noreferrer">宗师杯 B 站 · 查看官方报名通知</a></p>
     </section>
     <section aria-labelledby="account-title" class="entry-card">
       <h2 id="account-title">已报名选手</h2>
-      <p>用自己的私人回执查询是否已登记。队长可在独立报名网站更新队伍时段。</p>
-      <form id="lookup-form" hidden><label>私人报名回执或待核对的查询码<input name="key" required minlength="48" maxlength="48" pattern="[a-fA-F0-9]{48}" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="entry-secondary" type="submit">查询报名状态</button></form>
+      <p>用私人回执打开名下报名，查看队伍或申请进度。旧回执也可以查询并补齐资料。</p>
+      <form id="lookup-form" hidden><label>私人报名回执或待核对的查询码<input name="key" required minlength="48" maxlength="48" pattern="[a-fA-F0-9]{48}" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="entry-secondary" type="submit">打开我的报名</button></form>
       <p id="lookup-result" role="status" aria-live="polite"></p>
       <div class="entry-actions">
-        <a data-official="enroll" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#enroll">在独立报名网站修改或撤回</a>
+        <a data-official="enroll" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#enroll">撤回报名</a>
         <a id="availability" data-official="availability" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#availability">队长填写时段</a>
         <a id="survey" data-official="survey" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#survey">自愿参赛调研</a>
       </div>
     </section>
     <footer><a href="../">赛事首页</a> · <a id="format" href="../season-2/#groups">本届赛制</a> · <a id="calendar" href="../season-2/#calendar">比赛日历</a></footer>
   </main>
+  <template id="roster-fields">
+    <div class="entry-grid">
+      <label>第 2 位首发<input name="starter" maxlength="36"></label>
+      <label>第 3 位首发<input name="starter" maxlength="36"></label>
+      <label>第 4 位首发<input name="starter" maxlength="36"></label>
+      <label>第 5 位首发<input name="starter" maxlength="36"></label>
+    </div>
+    <label><input type="checkbox" name="incomplete"> 队伍还缺人，没确定的人先留空</label>
+    <label>替补昵称（选填，每行一个）<textarea name="reserves" maxlength="360"></textarea></label>
+    <label><input type="checkbox" name="open"> 在选手市场招募队员</label>
+    <fieldset data-needs class="entry-group" hidden disabled>
+      <legend>补位要求</legend>
+      <div class="entry-grid">
+        <label>招募身份<select name="recruitSeat"><option value="starter">首发补位</option><option value="reserve">替补</option></select></label>
+        <label>段位要求<select name="minRank"><option value="">不限</option><option>钻石及以上</option><option>星耀及以上</option><option>王者及以上</option></select></label>
+      </div>
+      <div class="entry-checks" data-lane-checks></div>
+      <p class="entry-note">未选分路表示不限。勾选公开招募后，市场会显示队名、招募身份、缺少的位置和段位要求。请在私下分享入队码。</p>
+    </fieldset>
+  </template>
 </body>
 </html>
