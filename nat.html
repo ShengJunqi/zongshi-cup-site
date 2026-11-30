@@ -7,18 +7,58 @@
 <link rel="icon" type="image/svg+xml" href="assets/zongshi-logo.svg">
 <link rel="stylesheet" href="assets/site-brand.css">
 <style>
-  .credit-notice { margin: 1.5rem 0 2rem; padding: clamp(18px, 4vw, 38px); border: 1px solid #786244; border-inline-start: 4px solid #edc985; border-radius: 12px; background: radial-gradient(ellipse at top left, #30271f, #151d24 63%); scroll-margin-top: 5rem; }
-  .credit-notice h2 { margin: 0 0 .6rem; color: #f5d49a; font-size: clamp(1.6rem, 3.6vw, 2.75rem); line-height: 1.2; }
+  .credit-notice { max-width: none; margin: 1.3rem 0 2rem; padding: clamp(17px, 3vw, 34px); border: 1px solid #80694c; border-radius: 14px; background: radial-gradient(ellipse at top left, #382b20, #171e26 60%); scroll-margin-top: 5rem; }
+  .credit-hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); gap: clamp(1.1rem, 3vw, 2.5rem); align-items: start; }
+  .credit-kicker { margin: 0 0 .5rem; font-size: .96rem; font-weight: 700; color: #edc985; }
+  .credit-hero h2 { margin: 0 0 .8rem; color: #fae8c4; font-size: clamp(1.85rem, 4vw, 3.24rem); line-height: 1.14; letter-spacing: -.025em; }
   .credit-notice p { margin: .45rem 0 .65rem; }
-  .credit-notice .credit-pain { color: #faf4e8; font-size: clamp(1.06rem, 2.3vw, 1.38rem); }
-  .credit-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; margin: 1.2rem 0; }
-  .credit-cases article { min-width: 0; padding: .9rem 1rem; border: 1px solid #42505b; border-radius: 8px; background: #182129; }
+  .credit-notice .credit-pain { color: #fff5e7; font-size: clamp(1.06rem, 1.8vw, 1.26rem); }
+  .credit-hero .button { display: inline-block; margin-top: .55rem; }
+  .study-demo { --path-gold: #f3cd83; --path-teal: #87dacf; --path-warn: #ff9e8c; min-width: 0; padding: clamp(.8rem, 2vw, 1.25rem); border: 1px solid #435668; border-radius: 12px; background: linear-gradient(156deg, #1b2c37, #142029 72%); box-shadow: 0 14px 42px rgb(8 13 18 / 28%); }
+  .study-demo [hidden] { display: none !important; }
+  .path-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+  .path-heading h3 { margin: 0; font-size: 1.16rem; }
+  .path-heading span { color: #c9d9e1; font-size: .88rem; white-space: nowrap; }
+  .path-map { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: .32rem .6rem; margin: 1rem 0 .8rem; font-size: .82rem; color: #ccdce5; }
+  .path-years { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: .78rem; }
+  .path-years b { font-weight: 600; }
+  .path-years .path-year-four { color: #9caebd; }
+  .path-track { position: relative; min-width: 0; height: 1.38rem; border-radius: 4px; background: repeating-linear-gradient(to right, #283943 0 calc(12.5% - 1px), #435767 calc(12.5% - 1px) 12.5%); overflow: hidden; }
+  .path-marker { --slot: 0; --marker-color: var(--path-gold); display: grid; place-items: center; position: absolute; inset: 0 auto 0 0; width: 12.5%; transform: translateX(calc(var(--slot) * 100%)); transition: transform .58s cubic-bezier(.25,.7,.35,1); }
+  .path-marker::before { content: ""; display: block; width: min(70%, 1.85rem); height: .64rem; border-radius: 5px; background: var(--marker-color); box-shadow: 0 0 10px color-mix(in srgb, var(--marker-color) 55%, transparent); }
+  .path-mid { --slot: 4; --marker-color: #9fbbdc; }
+  .path-last { --slot: 5; --marker-color: var(--path-teal); }
+  .study-demo[data-phase="late"] .path-first { --slot: 1; }
+  .study-demo[data-phase="late"] .path-mid { --slot: 5; }
+  .study-demo[data-phase="late"] .path-last { --slot: 7; --marker-color: var(--path-warn); }
+  .study-demo[data-phase="late"] .path-year-four { color: var(--path-warn); }
+  .study-demo[data-phase="review"] .path-first { --marker-color: var(--path-teal); }
+  .path-phase h4 { margin: 0; color: var(--path-gold); font-size: 1.12rem; }
+  .path-phase[data-phase="late"] h4 { color: var(--path-warn); }
+  .path-phase[data-phase="review"] h4 { color: var(--path-teal); }
+  .path-phase p { font-size: .93rem; }
+  .study-demo[data-ready] .path-phase:not([hidden]) { animation: path-caption .33s ease both; }
+  @keyframes path-caption { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  .path-pager, .path-jumps { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .path-pager { justify-content: space-between; margin-top: .9rem; }
+  .path-jumps { margin: .8rem 0; }
+  .path-pager button, .path-jumps button { font: inherit; min-height: 44px; padding: .35rem .65rem; border: 1px solid #587083; border-radius: 7px; color: #e8eff4; background: #17242f; cursor: pointer; }
+  .path-jumps button { flex: 1 1 auto; font-size: .82rem; }
+  .path-jumps button[aria-pressed="true"] { border-color: #f1cb81; color: #ffe9b2; background: #333128; }
+  .path-pager button:disabled { opacity: .48; cursor: default; }
+  .path-pager .path-next { min-width: 6.4rem; border-color: #edc17c; background: #edc17c; color: #251904; font-weight: 720; }
+  .path-pager button:focus-visible, .path-jumps button:focus-visible { outline: 2px solid #c7f2ee; outline-offset: 2px; }
+  .path-assumption { color: #c2d0db; font-size: .8rem; }
+  .credit-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; margin: 1.35rem 0 1rem; }
+  .credit-cases article { min-width: 0; padding: .95rem 1rem; border: 1px solid #42505b; border-radius: 8px; background: #182129; }
   .credit-cases .case-school { margin: 0 0 .4rem; color: #e9c17c; font-size: .92rem; }
   .credit-cases h3 { margin: 0 0 .4rem; font-size: 1.08rem; line-height: 1.4; }
   .credit-notice details { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid #54616a; }
   .credit-notice summary { cursor: pointer; color: #edc985; font-weight: 650; }
   .credit-notice details li + li { margin-top: .65rem; }
   #credit-steps { scroll-margin-top: 5rem; }
+  @media (max-width: 790px) { .credit-hero { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .path-marker { transition: none; } .study-demo[data-ready] .path-phase:not([hidden]) { animation: none; } }
 </style>
 </head><body>
 <a class="skip" href="#main">跳到正文</a>
@@ -27,44 +67,84 @@
 <a class="entry-link" href="join/">报名入口</a></div></header>
 <main id="main">
 <div class="shell inner"><p class="kicker">宗师杯赛事合作</p><h1>NAT 暑校</h1>
+  <section class="partner-checklist credit-notice" id="credit-notice" aria-labelledby="credit-notice-title">
+    <div class="credit-hero">
+      <header>
+        <p class="credit-kicker">注意 · 大一选课</p>
+        <h2 id="credit-notice-title">想三年毕业？<br>别被一门先修课卡住。</h2>
+        <p class="credit-pain"><strong>微积分没抵掉，想上的专业课可能也得等下一学期。</strong> 如果后续必修一年只开一次，错过这轮，三年的计划就可能被打乱。</p>
+        <p>IB、AP 或 A-Level 考完以后，先查大学认哪门。Calculus I、II 要分开核对，读过 IB English B 或 A-Level 英语也可能照样要修大学写作。</p>
+        <a class="button gold" href="#credit-steps">拿到 offer，先查能抵哪门</a>
+      </header>
+      <section class="study-demo" data-phase="plan" aria-labelledby="path-title">
+        <header class="path-heading">
+          <h3 id="path-title">三年排课演示</h3>
+          <span data-step-count hidden></span>
+        </header>
+        <div class="path-jumps" data-path-actions hidden role="group" aria-label="选择演示场景">
+          <button type="button" data-jump aria-pressed="true">按计划</button>
+          <button type="button" data-jump aria-pressed="false">晚一学期</button>
+          <button type="button" data-jump aria-pressed="false">提前查课</button>
+        </div>
+        <div class="path-map" aria-hidden="true">
+          <span>课程</span><div class="path-years"><b>大一</b><b>大二</b><b>大三</b><b class="path-year-four">大四</b></div>
+          <span>基础先修</span><div class="path-track"><span class="path-marker path-first"></span></div>
+          <span>后续先修</span><div class="path-track"><span class="path-marker path-mid"></span></div>
+          <span>毕业必修</span><div class="path-track"><span class="path-marker path-last"></span></div>
+        </div>
+        <div aria-live="polite">
+          <div class="path-phase" data-phase="plan">
+            <h4>大三下，赶上最后一门必修</h4>
+            <p>大一上起修基础课，后续课程按学期接上。大三上修完最后一门先修，大三下就能选毕业必修。</p>
+          </div>
+          <div class="path-phase" data-phase="late">
+            <h4>错过一次开课，毕业必修等到大四下</h4>
+            <p>基础先修晚一个学期，最后一门先修挪到大三下。毕业必修要求提前修完先修，每年只在下学期开一次，你就得等下一轮。</p>
+          </div>
+          <div class="path-phase" data-phase="review">
+            <h4>入学前查清课号，获批后再重排</h4>
+            <p>先拿高中成绩和暑课大纲让学校确认。演示假设学校批准抵掉基础先修，后续课程按原学期衔接。</p>
+          </div>
+        </div>
+        <div class="path-pager" data-path-actions hidden>
+          <button type="button" data-prev>上一步</button>
+          <button type="button" class="path-next" data-next>下一步</button>
+        </div>
+        <p class="path-assumption">三年制本科排课示意。毕业必修每年只开一次为演示设定，实际以本专业的课程表为准。</p>
+      </section>
+    </div>
+    <div class="credit-cases">
+      <article>
+        <p class="case-school">澳大利亚 · 墨尔本大学</p>
+        <h3>理学本科标准三年，先修要倒着查</h3>
+        <p>想上后续的 Probability for Statistics，先看先修表。里面列有 Calculus 2 和 Linear Algebra。课程要按先修顺序和开课学期排。</p>
+      </article>
+      <article>
+        <p class="case-school">波士顿大学 · 写作</p>
+        <h3>全英文高中毕业，还可能要分级</h3>
+        <p>提交过托福等英语成绩的国际新生，修 CAS WR 写作课前要做分级。分到哪一级，会影响你先上哪门写作课。</p>
+      </article>
+      <article>
+        <p class="case-school">UC San Diego · 微积分</p>
+        <h3>IB 数学 SL 考 7 分，微积分也可能要重上</h3>
+        <p>UC San Diego 的 IB 数学 SL 没有对应微积分抵免。AP 微积分 AB、BC 能抵的课不同，A-Level 数学也要按考试和目标课号查。</p>
+      </article>
+    </div>
+    <details>
+      <summary>展开各校官方规则和适用条件</summary>
+      <ul>
+        <li>墨尔本大学理学本科的标准全日制学制为三年。Probability for Statistics 的先修表列有 Calculus 2、Linear Algebra 等课程。<a class="textlink" href="https://study.unimelb.edu.au/find/courses/undergraduate/bachelor-of-science" rel="external noreferrer">墨尔本大学理学本科</a> · <a class="textlink" href="https://handbook.unimelb.edu.au/2026/subjects/mast20006/eligibility-and-requirements" rel="external noreferrer">统计课先修表</a> · <a class="textlink" href="https://students.unimelb.edu.au/course-admin/planning-your-course-and-subjects/how-to-plan-your-course" rel="external noreferrer">校方排课指引</a></li>
+        <li>波士顿大学的写作分级针对有英语能力考试成绩记录、准备修 CAS WR 课的国际新生。<a class="textlink" href="https://www.bu.edu/writingprogram/curriculum/placement/placement-faqs/" rel="external noreferrer">BU 写作分级</a></li>
+        <li>UC San Diego 的 AP Calculus AB 4–5 分对应 MATH 20A，BC 4–5 分对应 MATH 20A 和 20B。A-Level 对应课号由校方审核。<a class="textlink" href="https://mathtesting.ucsd.edu/placement/exams.html" rel="external noreferrer">UC San Diego 抵免表</a></li>
+        <li>UC Berkeley 的入门写作考试清单在 IB 英语里只列 English A。A-Level 英语也未列入该清单。<a class="textlink" href="https://writing.berkeley.edu/requirements" rel="external noreferrer">UC Berkeley 写作要求</a></li>
+      </ul>
+    </details>
+  </section>
   <p class="intro">NAT 提供校外暑期课程项目。顾问可协助选课、获取课程大纲、准备本校审课材料，并安排成绩单寄送。</p>
   <div class="actions">
     <a class="button gold" href="https://www.natcourse.com/" rel="external noreferrer">NAT 暑校官网</a>
     <a class="button outline" href="https://www.natcourse.com/pages/sign/index.html" rel="external noreferrer">官方申报流程</a>
   </div>
-  <section class="partner-checklist credit-notice" id="credit-notice" aria-labelledby="credit-notice-title">
-    <h2 id="credit-notice-title">注意｜高中都学过了，大一还得再上一遍？</h2>
-    <p class="credit-pain"><strong>微积分 I、II 没抵掉，想上的专业课也可能得往后排。</strong></p>
-    <p>等到选课才发现先修没过，可能就要空出一个学期补课。大学写作也一样，读过 IB English B 或 A-Level 英语，仍可能要做分级或再修 First-Year Writing。</p>
-    <div class="credit-cases">
-      <article>
-        <p class="case-school">波士顿大学 · 写作</p>
-        <h3>全英文高中毕业，还可能要分级</h3>
-        <p>提交过托福等英语成绩的国际新生，修 CAS WR 写作课前要做分级。读过全英文高中也一样。分到哪一级，会影响你先上哪门写作课。</p>
-      </article>
-      <article>
-        <p class="case-school">MIT · AP 微积分</p>
-        <h3>AP Calculus AB 考 5 分，也没直接抵掉微积分 I</h3>
-        <p>AB 满分可以进加速微积分序列，还是要上课。想靠 AP 成绩直接抵掉 Calculus I，MIT 的政策列的是 BC 考 5 分。</p>
-      </article>
-      <article>
-        <p class="case-school">UC San Diego · IB 与 A-Level</p>
-        <h3>IB 数学 SL 考 7 分，微积分还是得查</h3>
-        <p>UC San Diego 的 IB 数学 SL 没有对应微积分抵免。有些成绩能抵第一门，第二门还要看课号。A-Level 数学也要按考试和目标课号查。</p>
-      </article>
-    </div>
-    <p><strong>拿到 offer 就查课号，别等开学选课才发现。</strong> 想给大一的专业课留位置，可以先把想抵的课号和暑课大纲交给本校审。</p>
-    <p><a class="textlink" href="#credit-steps">看 NAT 怎么协助准备审课</a></p>
-    <details>
-      <summary>展开各校官方规则和适用条件</summary>
-      <ul>
-        <li>波士顿大学的写作分级针对有英语能力考试成绩记录、准备修 CAS WR 课的国际新生。<a class="textlink" href="https://www.bu.edu/writingprogram/curriculum/placement/placement-faqs/" rel="external noreferrer">BU 写作分级</a></li>
-        <li>MIT 的 AB 5 分允许选 18.01A 加速课。BC 5 分可拿到 18.01（Calculus I）学分。<a class="textlink" href="https://firstyear.mit.edu/academics-exploration/general-institute-requirements-girs/science-core/" rel="external noreferrer">MIT 微积分政策</a></li>
-        <li>UC San Diego 给 IB 数学 AA HL 5–7 分对应 MATH 20A 和 MATH 10B。走 MATH 20 系列的学生应单独查 20B。A-Level 对应课号由校方审核。<a class="textlink" href="https://mathtesting.ucsd.edu/placement/exams.html" rel="external noreferrer">UC San Diego 抵免表</a></li>
-        <li>UC Berkeley 的入门写作考试清单在 IB 英语里只列 English A。A-Level 英语也未列入该清单。<a class="textlink" href="https://writing.berkeley.edu/requirements" rel="external noreferrer">UC Berkeley 写作要求</a></li>
-      </ul>
-    </details>
-  </section>
   <div class="feature-row">
     <article><h2>高三毕业后</h2><p>确定大学和专业后，可以拿暑课大纲问学校，能否抵掉某门基础先修。确认可抵、修完取得学分后，有机会更早选后续专业课。</p></article>
     <article><h2>大学在读期间</h2><p>可以比较校内暑课和校外课程，把学校认可的一门通识或先修课安排到暑假。</p></article>
@@ -84,4 +164,36 @@
 <nav aria-label="更多资料"><a href="event.html">赛事概览</a><a href="season-2/#coverage">参赛工具</a>
 <a href="videos.html">往届视频</a><a href="history.html">历史档案</a>
 <a href="sources.html">数据来源</a></nav></footer>
+<script>
+(() => {
+  const demo = document.querySelector(".study-demo");
+  const panels = Array.from(demo.querySelectorAll(".path-phase"));
+  const jumps = Array.from(demo.querySelectorAll("[data-jump]"));
+  const previous = demo.querySelector("[data-prev]");
+  const next = demo.querySelector("[data-next]");
+  const count = demo.querySelector("[data-step-count]");
+  let current = 0;
+
+  function show(index) {
+    current = index;
+    demo.dataset.phase = panels[index].dataset.phase;
+    panels.forEach((panel, position) => { panel.hidden = position !== index; });
+    jumps.forEach((button, position) => {
+      button.setAttribute("aria-pressed", String(position === index));
+    });
+    count.textContent = (index + 1) + " / " + panels.length;
+    previous.disabled = index === 0;
+    next.textContent = index === panels.length - 1 ? "重播演示" : "下一步";
+  }
+
+  previous.addEventListener("click", () => show(current - 1));
+  next.addEventListener("click", () => show((current + 1) % panels.length));
+  jumps.forEach((button, index) => button.addEventListener("click", () => show(index)));
+  show(0);
+  demo.setAttribute("data-ready", "");
+  demo.querySelectorAll("[data-path-actions], [data-step-count]").forEach((item) => {
+    item.hidden = false;
+  });
+})();
+</script>
 </body></html>
