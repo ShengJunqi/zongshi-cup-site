@@ -5,8 +5,22 @@ from pathlib import Path
 
 NAV = (
     ("index.html", "首页"), ("season-2/", "赛制与奖金"), ("schedule.html", "赛程"),
-    ("data/", "赛后数据"), ("broadcast/", "转播与 BP"),
+    ("standings.html", "当前积分"), ("market.html", "选手市场"),
 )
+
+
+def brand_assets(prefix=""):
+    return (
+        f'<link rel="icon" href="{prefix}favicon.ico">\n'
+        f'<link rel="stylesheet" href="{prefix}assets/site-brand.css">'
+    )
+
+
+def brand_image(prefix="", size=36):
+    return (
+        f'<img class="site-logo" src="{prefix}assets/bilibili-avatar.webp" '
+        f'width="{size}" height="{size}" alt="">'
+    )
 
 
 def layout(title, description, active, content):
@@ -14,23 +28,30 @@ def layout(title, description, active, content):
         f'<a href="{url}"' + (' aria-current="page"' if url == active else "") + f'>{label}</a>'
         for url, label in NAV
     )
+    brand = f'<a class="brand" href="index.html">{brand_image()}<b>宗师杯</b></a>'
+    if active != "index.html":
+        brand = (
+            '<div class="site-brand-group">'
+            '<a class="site-back" href="./" aria-label="返回首页">返回</a>'
+            f'{brand}</div>'
+        )
     return f'''<!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>{escape(title)} · 宗师杯</title><meta name="description" content="{escape(description)}">
-<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="assets/season.css">
+<link rel="stylesheet" href="assets/season.css">
+{brand_assets()}
 </head><body>
 <a class="skip" href="#main">跳到正文</a>
-<header class="mast"><div class="mast-inner"><a class="brand" href="index.html">
-<span class="mark" aria-hidden="true">宗</span><b>宗师杯</b></a>
+<header class="mast"><div class="mast-inner">{brand}
 <nav class="mastnav" aria-label="主导航">{navigation}</nav>
 <a class="entry-link" href="join/">报名入口</a></div></header>
 <main id="main">{content}</main>
 <footer class="foot"><div><b>宗师杯</b><span>学生自办 · 王者荣耀国服</span></div>
-<nav aria-label="更多资料"><a href="event.html">赛事概览</a><a href="videos.html">往届视频</a>
-<a href="history.html">历史档案</a><a href="sources.html">数据来源</a>
-<a href="https://shengjunqi.github.io/hok-simulator-web/">研究模拟器</a></nav></footer>
+<nav aria-label="更多资料"><a href="event.html">赛事概览</a><a href="season-2/#coverage">参赛工具</a>
+<a href="videos.html">往届视频</a><a href="history.html">历史档案</a>
+<a href="sources.html">数据来源</a></nav></footer>
 </body></html>
 '''
 
@@ -48,10 +69,10 @@ def homepage():
 <div><dt>赛事总奖池</dt><dd><i>¥</i> 8,000</dd></div>
 <div><dt>组内单循环</dt><dd>BO3</dd></div></dl>
 <section class="tools" aria-label="赛事工具">
-<a href="schedule.html"><small>比赛安排</small><h2>赛程日历</h2><p>按共同空闲时段分组，查看赛事阶段与日期。</p></a>
-<a href="broadcast/"><small>观赛与转播</small><h2>英雄禁选</h2><p>查看双方五手阵容，以及各队在系列赛中已用的英雄。</p></a>
-<a href="data/"><small>赛后复盘</small><h2>分路数据</h2><p>对照双方分路表现，切换小局与系列赛统计。</p></a>
-<a href="heroes/"><small>英雄资料</small><h2>国服英雄图鉴</h2><p>按名称与分路查找英雄，为赛前选人做准备。</p></a>
+<a href="schedule.html"><h2>赛程日历</h2><p>按共同空闲时段分组，查看赛事阶段与日期。</p></a>
+<a href="standings.html"><h2>当前积分</h2><p>开赛后查主赛小组积分和个人赏金榜。</p></a>
+<a href="market.html"><h2>选手市场</h2><p>个人报名找队，查看队伍招募与后续补强安排。</p></a>
+<a href="nat.html"><h2>NAT 暑校</h2><p>了解校外课程、先修课抵免和转学分流程。</p></a>
 </section>
 <section class="archive-block"><div><p class="kicker">赛事档案</p><h2>往届赛事</h2></div>
 <div class="archive-links"><a href="matches/s2-first.html">擂台赛首局战报</a><a href="videos.html">比赛录像与宣传片</a>
@@ -99,8 +120,81 @@ def videos():
 <p class="archive-note"><a href="history-videos.html">查看往期剪辑素材索引</a></p></div>''')
 
 
+def standings():
+    return layout("当前积分", "宗师杯主赛小组积分和个人赏金榜。", "standings.html", '''
+<div class="shell inner">
+  <h1>当前积分</h1><p class="intro">比赛将于北京时间 12 月 18 日晚开始。</p>
+  <section class="league-table" aria-labelledby="group-standings">
+    <h2 id="group-standings">主赛小组积分</h2>
+    <div class="standings-scroll" role="region" aria-label="主赛小组积分表" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">名次</th><th scope="col">小组</th><th scope="col">队伍</th>
+        <th scope="col">已赛</th><th scope="col">大场积分</th><th scope="col">净胜小局</th><th scope="col">胜局平均用时</th></tr></thead>
+        <tbody><tr class="standings-empty"><td colspan="7">暂无已公布的主赛积分</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="league-table" aria-labelledby="bounty-standings">
+    <h2 id="bounty-standings">个人赏金榜</h2>
+    <div class="standings-scroll" role="region" aria-label="个人赏金积分表" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">名次</th><th scope="col">选手</th><th scope="col">分路</th>
+        <th scope="col">已赛</th><th scope="col">积分</th></tr></thead>
+        <tbody><tr class="standings-empty"><td colspan="5">暂无已公布的个人积分</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <div class="actions"><a class="button outline" href="schedule.html">看赛程</a><a class="button outline" href="season-2/#groups">看积分规则</a></div>
+</div>''')
+
+
+def market():
+    return layout("选手市场", "宗师杯个人报名找队与比赛补强。", "market.html", '''
+<div class="shell inner"><h1>选手市场</h1>
+  <p class="intro">个人报名后可以由赛务协助组队。你也可以先准备常打分路和可打时段，方便赛务安排队伍。</p>
+  <div class="actions"><a class="button gold" href="join/#enroll">个人报名找队</a>
+  <a class="button outline" href="join/prepare.html">准备分路与时段</a></div>
+  <div class="feature-row">
+    <article><h2>自由选手与招募</h2><p>暂无公开招募。选手同意公开后，可展示比赛昵称、主次分路和可打时段。</p></article>
+    <article><h2>季后赛补强</h2><p>小组赛结束后，各组第一可以轮流邀请一位愿意继续参赛的已淘汰选手。</p><a class="textlink" href="season-2/#groups">查看规则</a></article>
+  </div>
+</div>''')
+
+
+def nat():
+    return layout("NAT 暑校", "NAT 暑校与大学校外转学分项目介绍。", "", '''
+<div class="shell inner"><p class="kicker">宗师杯赛事合作</p><h1>NAT 暑校</h1>
+  <p class="intro">NAT 提供校外暑期课程项目。顾问可协助选课、获取课程大纲、准备本校审课材料，并安排成绩单寄送。</p>
+  <div class="actions">
+    <a class="button gold" href="https://www.natcourse.com/" rel="external noreferrer">NAT 暑校官网</a>
+    <a class="button outline" href="https://www.natcourse.com/pages/sign/index.html" rel="external noreferrer">官方申报流程</a>
+  </div>
+  <div class="feature-row">
+    <article><h2>高三毕业后</h2><p>确定大学和专业后，可以拿暑课大纲问学校，能否抵掉某门基础先修。确认可抵、修完取得学分后，有机会更早选后续专业课。</p></article>
+    <article><h2>大学在读期间</h2><p>可以比较校内暑课和校外课程，把学校认可的一门通识或先修课安排到暑假。</p></article>
+  </div>
+  <section class="partner-checklist" aria-labelledby="credit-steps">
+    <h2 id="credit-steps">转学分怎么走</h2>
+    <ol>
+      <li>先明确想抵的本校课号，向 NAT 索取对应课程大纲。</li>
+      <li>请本校确认能否抵指定课程、最低成绩要求，以及是否计入本校 GPA。</li>
+      <li>按认可的课程修读，完成后通过官方成绩单申请转学分。</li>
+    </ol>
+    <a class="textlink" href="https://www.natcourse.com/pages/tuition/index.html" rel="external noreferrer">NAT 学费与退款须知</a>
+  </section>
+  <section class="partner-checklist" aria-labelledby="writing-credit">
+    <h2 id="writing-credit">读过 IB English B 或 A-Level 英语？</h2>
+    <p>有些美国大学会另行审核写作要求，入学后仍可能需要参加写作分级或修读写作课。想用校外课程抵免，可以先问学校是否认可，以及具体能抵哪门课。</p>
+    <a class="textlink" href="https://lsadvising.berkeley.edu/reading-composition" rel="external noreferrer">查看 UC Berkeley 的写作要求</a>
+  </section>
+</div>''')
+
+
 def write_season_pages(site: Path):
-    for name, renderer in (("index", homepage), ("event", event), ("schedule", schedule), ("videos", videos)):
+    for name, renderer in (
+        ("index", homepage), ("event", event), ("schedule", schedule), ("videos", videos),
+        ("standings", standings), ("market", market), ("nat", nat),
+    ):
         (site / (name + ".html")).write_text(renderer(), encoding="utf-8")
 
 

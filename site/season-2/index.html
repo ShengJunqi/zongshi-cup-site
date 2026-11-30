@@ -8,13 +8,17 @@
   <title>冬季赛指南 · 宗师杯 S2</title>
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="season.css">
+  <link rel="stylesheet" href="../assets/site-brand.css">
   <link rel="preload" href="winter-arena.webp" as="image" fetchpriority="high">
   <script defer src="season.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header class="mast"><div class="frame mast-in">
-    <a class="wordmark" href="../"><span aria-hidden="true">宗</span><strong>宗师杯</strong></a>
+    <div class="site-brand-group">
+      <a class="site-back" href="../" aria-label="返回首页">返回</a>
+      <a class="wordmark" href="../"><img class="site-logo" src="../assets/bilibili-avatar.webp" width="34" height="34" alt=""><strong>宗师杯</strong></a>
+    </div>
     <nav aria-label="全站导航"><a href="../">首页</a><a aria-current="page" href="./">冬季赛</a><a href="../broadcast/">转播</a><a href="../data/">数据</a><a class="join-link" href="../join/">报名网站</a></nav>
   </div></header>
   <main id="main">
@@ -81,8 +85,7 @@
           </article>
         </div>
         <article class="wide panel"><h3>个人分怎样用于匹配？</h3><p>初始 1,000 分。同一时段内按位置和实力组队，让双方的分数尽量接近，胜场加分、负场扣分。中单和打野相对 1,000 分的差额在配队时加权 15%，个人榜记录原分。</p>
-          <p class="example">例如，1,200 分的中单按 1,230 配队；800 分的打野按 770 配队。均为规则演示。</p>
-          <form id="rating-tool" class="tool" hidden><label for="rating-role">分路</label><select id="rating-role"><option>对抗路</option><option>打野</option><option selected>中路</option><option>发育路</option><option>游走</option></select><label for="rating-score">个人分</label><input id="rating-score" type="number" min="0" step="1" value="1200" inputmode="numeric"><output id="rating-result" for="rating-role rating-score" aria-live="polite"></output></form>
+          <form id="rating-tool" class="tool" hidden><label for="rating-role">分路</label><select id="rating-role"><option>对抗路</option><option>打野</option><option selected>中路</option><option>发育路</option><option>游走</option></select><label for="rating-score">个人分</label><input id="rating-score" type="number" min="0" step="1" inputmode="numeric"><output id="rating-result" for="rating-role rating-score" aria-live="polite"></output></form>
         </article>
       </section>
 
@@ -97,11 +100,12 @@
       </section>
 
       <section id="coverage">
-        <header class="section-head"><h2>观赛、战报与研究</h2></header>
-        <div class="two"><article class="panel feature"><h3>BP 与赛事转播</h3><p>左右半区各展示一队的五手选人。系列赛的前局已用英雄跟着队伍走，即使红蓝换边也能查。第一局没有前局记录。公开观摩以标注的演示或已公开赛事为准。</p><p class="text-links"><a href="../broadcast/">查看 BP 转播页</a><a href="../heroes/">国服英雄图鉴</a><a href="../videos.html">赛事回放目录</a></p></article>
-          <article class="panel feature"><h3>赛后数据与 AI for 王者荣耀</h3><p>按分路查看对位，区分本局和系列数据。击杀、助攻和经济占比来自本队结算，缺项保留为空。研究项目另用真实录像检验模拟，例如中路提早清完一波线，是否真的赶上同一轮资源争夺。</p><p class="text-links"><a href="../data/">查看分路复盘</a><a href="https://shengjunqi.github.io/hok-simulator-web/">研究模拟器</a></p></article></div>
-        <details class="wide panel"><summary>一波中线怎样变成可核对的研究记录？</summary><p>以姜子牙为例，记录国服版本、出发和到场时间、是否有人帮清，以及资源窗口什么时候关闭。在看赛果前写下预计到场时刻，再和可见录像对照。看不清 HUD 的样本单独标缺失，是否按时到场与是否赢团分别统计。这个研究问题仍待实战验证。</p></details>
-        <article class="wide panel archive"><h3>往届档案与合作信息</h3><p>S1 采用六轮 BO3 瑞士轮。往届擂台赛的最后可见时钟是 06:03，随后进入基地爆炸演出。档案中的历史赛果与冬季赛排名分别展示。</p><p class="text-links"><a href="../matches/s2-first.html">往届擂台赛第一局战报</a><a href="https://www.bilibili.com/video/BV1jPGf6ZEM3/">S1 官方报名宣传片</a><a href="https://space.bilibili.com/486709734/video">赛事 B 站账号</a></p><p class="sponsor">本届合作方 NAT 暑校提供大学校外转学分项目。准备以暑课抵先修的同学，可先向自己的大学确认课程大纲、最低成绩及认定方式。<a href="https://www.natcourse.com/pages/sign/index.html">查看合作方申报流程</a></p></article>
+        <header class="section-head"><h2>参赛工具</h2></header>
+        <div class="two">
+          <article class="panel feature"><h3>BP 与英雄资料</h3><p>全局 BP 的前局已用英雄跟随队伍，红蓝换边后也按原队计算。</p><p class="text-links"><a href="../broadcast/">BP 与转播</a><a href="../heroes/">国服英雄图鉴</a></p></article>
+          <article class="panel feature"><h3>赛后复盘</h3><p>查看分路雷达图以及各项指标的计算口径。</p><p class="text-links"><a href="../data/">分路复盘</a><a href="../videos.html">赛事录像</a></p></article>
+        </div>
+        <article class="wide panel archive"><h3>赛事合作</h3><p class="text-links"><a href="../nat.html">NAT 暑校与转学分</a></p></article>
       </section>
     </div>
   </main>

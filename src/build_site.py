@@ -13,7 +13,7 @@ from __future__ import annotations
 import html
 import json
 from pathlib import Path
-from season_portal import historical_copy, write_season_pages
+from season_portal import brand_assets, brand_image, historical_copy, write_season_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "site_data.json"
@@ -32,7 +32,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .topbar{position:sticky;top:0;z-index:20;background:rgba(10,13,20,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topbar-in{max-width:1060px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;padding:9px 0;min-width:0}
-.seal{width:38px;height:38px;flex:none;border:2px solid var(--gold);border-radius:8px;display:grid;place-items:center;font:700 18px/1 "STKaiti","KaiTi",serif;color:var(--gold)}
 .brand b{font-size:18px;letter-spacing:2px;display:block;line-height:1.15}
 .brand span{display:block;font-size:12px;color:var(--muted);letter-spacing:.4px}
 .nav{display:flex;gap:4px;margin-left:auto}
@@ -252,11 +251,14 @@ class Site:
 <meta property="og:description" content="{esc(desc)}"/>
 <meta property="og:type" content="website"/>
 <link rel="stylesheet" href="{self.prefix}assets/theme.css"/>
-<link rel="icon" type="image/x-icon" sizes="32x32" href="{self.prefix}favicon.ico"/>
+{brand_assets(self.prefix)}
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
-  <a class="brand" href="{self.prefix}index.html"><div class="seal">宗</div><div><b>宗师杯</b><span>学生自己组的擂台 · 数据可追溯</span></div></a>
+  <div class="site-brand-group">
+    <a class="site-back" href="{self.prefix or './'}" aria-label="返回首页">返回</a>
+    <a class="brand" href="{self.prefix}index.html">{brand_image(self.prefix, 38)}<div><b>宗师杯</b><span>学生自己组的擂台 · 数据可追溯</span></div></a>
+  </div>
   <nav class="nav">{nav_html}</nav>
 </div></header>
 <main class="wrap">

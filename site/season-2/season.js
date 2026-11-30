@@ -22,7 +22,11 @@ const role = document.getElementById("rating-role");
 const output = document.getElementById("rating-result");
 function showRating() {
   const score = rating.valueAsNumber;
-  if (!rating.value || !Number.isFinite(score) || !Number.isInteger(score) || score < 0) {
+  if (!rating.value) {
+    output.textContent = "";
+    return;
+  }
+  if (!Number.isFinite(score) || !Number.isInteger(score) || score < 0) {
     output.textContent = "请输入 0 或更大的整数。";
     return;
   }

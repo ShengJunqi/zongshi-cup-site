@@ -1,0 +1,40 @@
+.site-brand-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-logo {
+  display: block;
+  flex: none;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.site-back {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 7px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  color: inherit;
+  font-size: .84rem;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.site-back:hover {
+  background-color: rgb(150 156 166 / 18%);
+  text-decoration: none;
+}
+
+.site-back:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

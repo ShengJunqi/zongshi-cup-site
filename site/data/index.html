@@ -2,22 +2,45 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>赛后复盘 · 宗师杯</title><link rel="icon" href="../favicon.ico">
-<link rel="stylesheet" href="../assets/theme.css"><link rel="stylesheet" href="../broadcast/observatory.css">
+<link rel="stylesheet" href="../assets/theme.css"><link rel="stylesheet" href="../broadcast/observatory.css"><link rel="stylesheet" href="../assets/site-brand.css">
 </head><body>
 <header class="venue-nav"><div>
-<a class="venue-brand" href="../"><b aria-hidden="true">宗</b>宗师杯</a>
-<nav aria-label="站内导航"><a href="../">赛事首页</a><a href="../broadcast/" data-link-game>BP 观摩</a><a href="../data/" data-link-game aria-current="page">赛后复盘</a></nav>
-</div></header><main class="venue-main"><section class="venue-intro"><h1>赛后复盘</h1><p>比较同一分路的双方表现，也可以追踪系列赛截至本局的累计占比。</p></section>
-<div class="fixture"><span class="fixture-type">虚构对局</span><span>望潮 <i>vs</i> 昼星</span><span>BO5</span></div>
-<div class="toolbar"><div role="group" aria-label="选择小局" class="game-switch"><button type="button" data-game="1">第一局</button><button type="button" data-game="2" aria-pressed="true">第二局</button></div><a href="../broadcast/" data-link-game>看本局 BP</a></div>
-<section class="panel-board"><div class="board-heading"><h2 id="review-title">本局结算</h2><span id="game-result"></span></div>
-<div class="settlement" id="team-lines"></div></section>
-<section class="panel-board" id="lane-review" aria-labelledby="lanes-title"><div class="board-heading radar-head"><h2 id="lanes-title">分路对位</h2><div class="options"><label>分路<select id="review-lane"><option>对抗路</option><option selected>打野</option><option>中路</option><option>发育路</option><option>游走</option></select></label><label>统计范围<select id="review-window"><option value="game">本局</option><option value="series">本系列截至本局</option></select></label></div></div>
-<p id="lane-sample" class="context-note" aria-live="polite"></p>
-<div class="lane-body"><div id="lane-plot" aria-hidden="true"></div><div id="lane-values"></div></div>
-<details class="how"><summary>统计口径</summary><p>击杀、助攻和终局经济占比分别用本分路数值除以本队五人合计。参团率为本分路击杀与助攻之和除以本队击杀。系列统计先累计原始数据再计算占比；分母为零或缺项时显示「—」。</p></details>
-<p id="lane-source" class="context-note"></p></section>
-<details class="panel-board detail-table"><summary>展开本局十人数据</summary><div class="detail-scroll"><table><thead><tr><th>地图方</th><th>战队</th><th>分路</th><th>英雄</th><th>击杀</th><th>死亡</th><th>助攻</th><th>经济</th></tr></thead><tbody id="rows"></tbody></table></div></details>
-<div class="reference"><h2>赛事档案</h2><a href="../matches/s2-first.html">往期赏金赛战报</a><a href="../videos.html">站内录像目录</a></div>
-<noscript>请开启 JavaScript 后查看示例统计，或打开上方的往期战报。</noscript>
-</main><script type="module" src="review.js"></script></body></html>
+<div class="site-brand-group">
+  <a class="site-back" href="../" aria-label="返回首页">返回</a>
+  <a class="venue-brand" href="../"><img class="site-logo" src="../assets/bilibili-avatar.webp" width="34" height="34" alt="">宗师杯</a>
+</div>
+<nav aria-label="站内导航"><a href="../broadcast/">BP 与转播</a><a href="../data/" aria-current="page">赛后复盘</a></nav>
+</div></header>
+<main class="venue-main">
+  <header class="venue-intro"><h1>赛后复盘</h1><p>暂无赛果。</p></header>
+  <section class="panel-board panel-copy" id="lane-review" aria-labelledby="lanes-title">
+    <h2 id="lanes-title">分路对位</h2>
+    <figure class="review-radar" aria-labelledby="lanes-title">
+      <svg class="radar-grid" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <polygon points="100,5 167,33 195,100 167,167 100,195 33,167 5,100 33,33"/>
+        <polygon points="100,37 145,55 163,100 145,145 100,163 55,145 37,100 55,55"/>
+        <polygon points="100,69 122,78 131,100 122,122 100,131 78,122 69,100 78,78"/>
+        <path d="M100 5V195 M5 100H195 M33 33L167 167 M167 33L33 167"/>
+      </svg>
+      <ul class="radar-axes" role="list">
+        <li>KDA</li><li>参团率</li><li>分均伤害</li><li>伤害占比</li>
+        <li>经济转伤害</li><li>分均经济</li><li>每死承伤</li><li>生存能力</li>
+      </ul>
+    </figure>
+    <details class="metric-notes">
+      <summary>指标怎么计算</summary>
+      <dl>
+        <div><dt>KDA</dt><dd>击杀与助攻之和除以死亡次数。</dd></div>
+        <div><dt>参团率</dt><dd>击杀与助攻之和除以本队击杀。</dd></div>
+        <div><dt>分均伤害</dt><dd>对英雄造成的伤害除以对局分钟数。</dd></div>
+        <div><dt>伤害占比</dt><dd>个人对英雄伤害占本队对英雄总伤害的比例。</dd></div>
+        <div><dt>经济转伤害</dt><dd>对英雄造成的伤害除以该选手的总经济。</dd></div>
+        <div><dt>分均经济</dt><dd>个人总经济除以对局分钟数。</dd></div>
+        <div><dt>每死承伤</dt><dd>个人承受的伤害除以死亡次数。</dd></div>
+        <div><dt>生存能力</dt><dd>根据场均死亡衡量，死亡越少越靠外。</dd></div>
+      </dl>
+      <p>统计范围取该选手实际出场的对局。缺项或分母为零的指标留空。</p>
+      <a href="https://www.bilibili.com/video/BV1tpypYaEfj/" rel="external noreferrer">捕快云缨的雷达指标说明</a>
+    </details>
+  </section>
+</main></body></html>

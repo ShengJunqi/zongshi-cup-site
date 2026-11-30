@@ -4,7 +4,6 @@ body{margin:0;line-height:1.65}a{color:inherit;text-decoration:none}a:hover{colo
 .skip{position:absolute;z-index:5;left:8px;top:-5rem;padding:.65rem 1.1rem;background:var(--gold);color:#111}.skip:focus{top:8px}
 .mast{background:#0b1116;border-bottom:1px solid var(--line)}.mast-inner,.shell,.arena-copy,.foot{width:min(calc(100% - 56px),var(--read));margin:auto}
 .mast-inner{display:flex;align-items:center;gap:clamp(12px,2.5vw,44px);padding:13px 0}.brand{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:1.1rem;letter-spacing:.12em}
-.mark{font:700 19px/1.8 Georgia,"KaiTi",serif;width:33px;text-align:center;border:1px solid #b29361;color:var(--gold)}
 .mastnav{display:flex;gap:24px;font-size:.9rem}.mastnav a{display:flex;align-items:center;min-height:38px;white-space:nowrap;color:var(--soft)}.mastnav a[aria-current],.mastnav a:hover{color:var(--gold)}
 .entry-link{margin-left:auto;padding:7px 16px;border:1px solid #7b6c54;white-space:nowrap;color:var(--gold);font-size:.9rem}
 .arena{position:relative;isolation:isolate;background:#131e24 url("../season-2/winter-arena.webp") 70% 52% / cover no-repeat;border-bottom:1px solid #4e4c47}
@@ -19,6 +18,14 @@ h1,h2,p,dl,dd,ol{margin:0}h1{font-size:clamp(2.75rem,6vw,5.5rem);letter-spacing:
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:23px 0 34px;border-top:1px solid var(--line);color:var(--soft);font-size:.83rem}.foot>div,.foot nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.foot b{color:var(--ink)}
 .inner{padding-top:clamp(36px,8vw,80px);padding-bottom:40px}.inner h1{font-size:clamp(2.5rem,5vw,3.8rem)}.feature-row{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:26px 0}.facts{margin:18px 0}.facts div{display:flex;justify-content:space-between;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.archive-note{margin:28px 0 10px;color:var(--soft);font-size:.85rem}
 .time-list{list-style:none;padding:0;margin:24px 0}.time-list li{display:grid;grid-template-columns:minmax(160px,.65fr) 1.35fr;gap:26px;border-top:1px solid var(--line);padding:20px 0;align-items:center}.time-list li:last-child{border-bottom:1px solid var(--line)}.date{color:var(--gold);font-size:clamp(1.55rem,3vw,2.25rem)}.date.later{font-size:1.2rem}
+.league-table,.partner-checklist{margin:28px 0}.league-table h2,.partner-checklist h2{margin-bottom:12px;font-size:1.25rem}
+.standings-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+.standings-scroll table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:.93rem}
+.standings-scroll th,.standings-scroll td{padding:12px 15px}
+.standings-scroll th{background:var(--pane);color:var(--gold);border-bottom:1px solid var(--line)}
+.standings-empty td{color:var(--soft);padding-block:20px}
+.partner-checklist ol{margin:8px 0 16px;padding-inline-start:1.5rem;color:var(--soft)}
+.partner-checklist li+li{margin-top:7px}
 @media(max-width:850px){.mastnav{gap:14px}.tools{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){.mast-inner,.shell,.arena-copy,.foot{width:calc(100% - 36px)}.mast-inner{flex-wrap:wrap;gap:0;padding:9px 0 0}.mastnav{order:3;width:100%;justify-content:space-between;gap:4px;overflow-x:auto;font-size:.82rem}.mastnav a{min-height:40px}.entry-link{padding:4px 12px}.arena{background-position:69% center}.arena:before{background:linear-gradient(90deg,#0a1117ed,#0c151ab8 45%,#10182059 75%,#0000)}.arena-copy{padding:42px 0 34px}.arena .intro{max-width:60%;font-size:.96rem}.actions{margin-top:18px;gap:8px}.button{padding:8px 13px;font-size:.93rem}.season-numbers{padding:19px 0 20px;grid-template-columns:1.3fr 1fr .75fr}.season-numbers>div+div{padding-left:10px}.season-numbers dt{font-size:.71rem}.season-numbers dd{font-size:clamp(1rem,4.5vw,1.5rem)}.tools{padding:22px 0;gap:9px}.tools a,.feature-row article{padding:14px}.tools small{font-size:.76rem}.tools p{font-size:.85rem}.archive-block{display:block;padding:20px 0}.archive-links{margin-top:12px;gap:10px}.feature-row{grid-template-columns:1fr}.time-list li{grid-template-columns:1fr;gap:0}.foot{gap:10px}}
 @media(max-width:360px){.mast-inner,.shell,.arena-copy,.foot{width:calc(100% - 26px)}.tools{grid-template-columns:1fr}.mastnav{font-size:.76rem}.archive-links{grid-template-columns:1fr}.arena .intro{max-width:76%}}
