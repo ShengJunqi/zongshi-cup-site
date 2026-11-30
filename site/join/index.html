@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./entry.css">
   <link rel="stylesheet" href="../assets/site-brand.css">
   <script type="module" src="./registration.js?v=2"></script>
+  <script src="./wechat-group.js" defer></script>
 </head>
 <body>
   <header class="topbar"><div class="topbar-in">
@@ -25,7 +26,7 @@
   <main class="entry-wrap">
     <header class="hero"><h1>宗师杯报名网站</h1>
       <p class="lead">《王者荣耀》国服 5v5。个人可以报名找队，整队可以由队长建队，再邀请队员加入。</p>
-      <div class="entry-shortcuts"><a href="../market.html">去选手市场找队</a><a href="#account-title">已有回执，打开我的报名</a></div>
+      <div class="entry-shortcuts"><a href="../market.html">去选手市场找队</a><a href="#account-title">已有回执，打开我的报名</a><a href="#wechat-group">赛事微信群</a></div>
     </header>
     <section aria-labelledby="enroll-title" id="enroll" class="entry-card">
       <h2 id="enroll-title">个人与队伍报名</h2>
@@ -125,6 +126,18 @@
         <button class="entry-secondary">凭码加入队伍</button>
       </form>
       <p id="join-result" role="status" aria-live="polite"></p>
+    </section>
+    <section aria-labelledby="wechat-group-title" id="wechat-group" class="entry-card" data-qr-expires="2026-12-07T00:00:00+08:00" data-qr-image="../assets/wechat-group.png?v=20261207">
+      <h2 id="wechat-group-title">王者宗师杯赛事群</h2>
+      <p id="wechat-qr-status" role="status">二维码在有效期内显示。</p>
+      <div id="wechat-invitation" hidden>
+        <p>用微信扫群码。手机上可以点开大图后长按识别。</p>
+        <a id="wechat-qr-open" class="group-qr-open" target="_blank" rel="noopener noreferrer" aria-label="打开赛事群二维码大图">
+          <img id="wechat-qr-image" class="group-qr" width="252" height="252" alt="王者宗师杯赛事群二维码">
+        </a>
+        <p class="entry-note">本码 <time datetime="2026-12-07">12 月 7 日</time>前有效。过期后可在这里查看新码。</p>
+      </div>
+      <p class="entry-note">参赛请填写<a href="#enroll">报名表</a>。</p>
     </section>
     <section aria-labelledby="prepare-title" id="prepare" class="entry-card">
       <h2 id="prepare-title">如果暂时提交不了</h2>
