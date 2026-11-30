@@ -6,6 +6,14 @@
 <link rel="stylesheet" href="assets/season.css">
 <link rel="icon" type="image/svg+xml" href="assets/zongshi-logo.svg">
 <link rel="stylesheet" href="assets/site-brand.css">
+<style>
+  .credit-notice { padding: clamp(16px, 3vw, 28px); border: 1px solid #746245; border-inline-start: 4px solid #e9c17c; border-radius: 8px; background: #151d24; scroll-margin-top: 5rem; }
+  .credit-notice h2 { margin-top: 0; color: #f0ce95; }
+  .credit-notice h3 { margin: .9rem 0 .35rem; font-size: 1.08rem; }
+  .credit-notice p { margin: .35rem 0 .55rem; }
+  .credit-notice article + article { margin-top: 1rem; padding-top: .45rem; border-top: 1px solid #35414b; }
+  .credit-notice .credit-references { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+</style>
 </head><body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="mast"><div class="mast-inner"><div class="site-brand-group"><a class="site-back" href="./" aria-label="返回首页">返回</a><a class="brand" href="index.html"><img class="site-logo" src="assets/zongshi-logo.svg" width="36" height="36" alt=""><b>宗师杯</b></a></div>
@@ -31,10 +39,23 @@
     </ol>
     <a class="textlink" href="https://www.natcourse.com/pages/tuition/index.html" rel="external noreferrer">NAT 学费与退款须知</a>
   </section>
-  <section class="partner-checklist" aria-labelledby="writing-credit">
-    <h2 id="writing-credit">读过 IB English B 或 A-Level 英语？</h2>
-    <p>有些美国大学会另行审核写作要求，入学后仍可能需要参加写作分级或修读写作课。想用校外课程抵免，可以先问学校是否认可，以及具体能抵哪门课。</p>
-    <a class="textlink" href="https://lsadvising.berkeley.edu/reading-composition" rel="external noreferrer">查看 UC Berkeley 的写作要求</a>
+  <section class="partner-checklist credit-notice" id="credit-notice" aria-labelledby="credit-notice-title">
+    <h2 id="credit-notice-title">注意｜高中学过的课，大学仍可能要再修</h2>
+    <article>
+      <h3>大学写作</h3>
+      <p>许多美国大学要求本科生完成写作课，常见名称是 <strong>First-Year Writing</strong> 或 <strong>English Composition</strong>。读过 <strong>IB English B</strong> 或 <strong>A-Level 英语</strong>，入学后仍可能需要参加写作分级或另修写作课。</p>
+      <p>以 UC Berkeley 为例，入门写作的 IB 考试选项只列 English A，A-Level 英语也未列入考试清单。</p>
+      <p class="credit-references"><a class="textlink" href="https://writing.berkeley.edu/requirements" rel="external noreferrer">UC Berkeley 写作要求</a></p>
+    </article>
+    <article>
+      <h3>微积分 I 和 II</h3>
+      <p><strong>IB 数学</strong>能抵哪门课，要看 HL 或 SL、考试科目和成绩。有的学校只抵 Calculus I，有的情况下两门都抵不了。比如 UC Berkeley 的 Rausser 学院，IB 数学 AA HL 考 5 或 6 分可抵第一门，7 分可同时抵第一、第二门。</p>
+      <p><strong>AP 微积分和 A-Level 数学</strong>也要核对能抵的具体课号。如果没抵掉专业要求的先修课，即使高中学过类似内容，大学仍可能要再修一遍。</p>
+      <p class="credit-references">
+        <a class="textlink" href="https://nature.berkeley.edu/ap-ib-level-exam-equivalency-chart" rel="external noreferrer">UC Berkeley Rausser 学院抵免表</a>
+        <a class="textlink" href="https://mathtesting.ucsd.edu/placement/exams.html" rel="external noreferrer">UC San Diego 微积分抵免表</a>
+      </p>
+    </article>
   </section>
 </div></main>
 <footer class="foot"><div><b>宗师杯</b><span>学生自办 · 王者荣耀国服</span></div>
