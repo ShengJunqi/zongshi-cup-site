@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light"><title>准备待提交的报名资料 · 宗师杯</title>
+<style>
+:root{--ink:#152f36;--green:#175b51;--paper:#faf8f2;--line:#c6cec8;--muted:#496264;--gold:#8b501a}*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif;margin:0}header{background:#183d3e;color:white}header>div,main{max-width:840px;margin:auto;padding:28px clamp(16px,4vw,42px)}header p{margin:5px 0}h1{font-size:clamp(28px,5vw,42px);line-height:1.22;margin:0}h2{font-size:22px;margin:2px 0 10px}section{padding:23px 0;border-bottom:1px solid var(--line)}p{margin:8px 0}label{display:block;font-weight:600}label span,small,.sub{color:var(--muted);font-size:14px;font-weight:400}input:not([type=checkbox]):not([type=file]),select,textarea{font:inherit;width:100%;min-height:42px;border:1px solid #82928d;border-radius:5px;padding:6px 9px;background:#fff;color:var(--ink)}input[type=checkbox]{width:17px;height:17px;vertical-align:middle;accent-color:var(--green)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.radios{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;margin:8px 0}.radios label{font-weight:500}.bands{list-style:none;padding:0}.bands li{background:white;border:1px solid var(--line);padding:10px 12px;border-radius:5px;margin:7px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}.entry{padding:12px 16px;border:1px solid var(--line);border-radius:7px;background:#eef3ee}.stat{border-left:3px solid #367364;padding:6px 10px;background:#f0f4ef}.note{color:var(--gold)}button{font:inherit;font-weight:600;color:var(--green);background:#fff;border:1px solid var(--green);border-radius:5px;padding:6px 12px;cursor:pointer}button.main{background:var(--green);color:white;padding:9px 16px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b67c3a;outline-offset:2px}button:disabled{opacity:.55;cursor:not-allowed}details{margin:12px 0}summary{cursor:pointer;font-weight:600}#notice{position:sticky;bottom:0;background:#f6e6cc;color:#482f12;padding:10px 12px;box-shadow:0 1px 5px #0002}#notice:empty{display:none}[hidden]{display:none!important}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:9px 0}.import input{max-width:100%}@media(max-width:575px){.grid{grid-template-columns:1fr}.times{grid-template-columns:1fr 1fr}.times label:first-child{grid-column:span 2}.bands li{align-items:flex-start}}
+</style></head><body><header><div><p><a href="./" style="color:inherit">返回报名网站</a></p><h1>准备待提交的报名资料</h1><p>昵称、报名方式和可打时段；全程使用北京时间。</p></div></header><main>
+<p class="note">当前状态：待提交。填写仅保存在本次打开的页面中，刷新会清空。可以复制报名摘要，或导出文件留存；赛务签发私人回执后，报名才算完成。</p>
+<form id="intake" novalidate>
+<section><h2>参赛意向</h2><div class="grid"><label>比赛昵称<input id="nick" maxlength="36" placeholder="平时队友怎么称呼你" required></label><label>目前的组队状态<select id="route"><option value="solo">散人／尚在找队</option><option value="captain">已有队，我负责队伍填窗</option><option value="member">已有队，我是队员</option></select></label></div>
+<div class="radios"><label><input type="checkbox" id="main" checked> 报主赛／希望组队打主赛</label><label><input type="checkbox" id="bounty"> 自愿参加个人赏金排位</label></div>
+<div class="grid"><label id="teamLabel" hidden>队名或赛务给的队伍代号<input id="team" maxlength="40" placeholder="队长填写，队员可后补"></label><label id="codeLabel" hidden>入队码 <span>队长给过再填</span><input id="joinCode" maxlength="24" autocomplete="off"></label>
+<label>联系渠道及账号 <span>可后补；仅在你导出或复制时写入</span><input id="contact" maxlength="96" autocomplete="off" placeholder="方便赛务私下联系的一个渠道"></label>
+<label>常打分路 <span>可后补</span><select id="lane"><option>待补</option><option>对抗路</option><option>打野</option><option>中路</option><option>发育路</option><option>游走</option><option>愿意补位</option></select></label><label>客户端／大区 <span>用于核实能否同房</span><select id="client"><option>待核</option><option>国服微信区</option><option>国服QQ区</option><option>国际服（需另核互通）</option></select></label></div>
+<p id="routeHint" class="stat"></p>
+<div id="typesBox" hidden><p>本队可出场五人来自哪些群体？<small>可多选或留待赛务私下补核，不写个人或学校名单。</small></p><div class="radios" id="cats"><label><input type="checkbox" value="国际高中"> 国际高中</label><label><input type="checkbox" value="国内大学"> 国内大学</label><label><input type="checkbox" value="留学／交换"> 留学／交换</label></div></div></section>
+<section><h2>北京时间可用时段</h2><p>填从签到至系列结束都能在场的连续起止。若中间要离开，分两行填。日期和时间按中国当地时钟输入。只报本人及队友实际可用、符合账号使用规则的时段。</p>
+<p class="sub">12/18 周五晚开赛，个人赏金排位同日开放。12/18 晚至 12/27 为常规赛，12/28 至 1/2 安排决赛、季军赛以外的季后赛。1/3 可另填奖牌赛等活动的候选时段，具体对阵和日期另行确认。小组 BO3 每轮按 120 分钟试排，含进房和休息。</p>
+<ul id="bands" class="bands"></ul><div class="entry"><div class="grid"><label>用途<select id="phase"></select></label><label>这段时间属于<select id="priority"><option value="primary">首选窗</option><option value="backup">备用窗 · 启用前再确认</option></select></label></div>
+<div class="times"><label>日期<input type="date" id="date"></label><label>开始<select id="start"></select></label><label>结束<select id="end"></select></label></div>
+<label id="lineupLabel">这段时间的确认状态<select id="lineup"></select></label><p class="sub" id="phaseHelp"></p><button type="button" id="add">加入时段</button></div><p id="cap" class="stat"></p></section>
+<section><h2>保存与交接</h2><p>可复制简短摘要，私下交给赛务；包含时段的完整资料可导出为文件。还没进群时，可以到<a href="https://space.bilibili.com/486709734" rel="external noreferrer">宗师杯官方 B 站主页</a>查看通知或联系赛务。只向确认的赛事工作人员发送自己的资料。</p>
+<div class="actions"><button class="main" id="copySummary" type="button">复制最少报名信息</button><button id="save" type="submit">导出待提交文件</button><button type="button" id="clear">清空本页</button></div><div id="saved" class="sub" aria-live="polite"></div>
+<label id="copyFallback" hidden>选择并复制这段摘要<textarea id="summaryText" readonly></textarea></label>
+<details><summary>打开上次导出，继续修改</summary><p class="sub">选中自己的 JSON 文件会替换本页内容。修订版使用相同本地编号，赛务需再核对本人回执及最新修订。</p><label class="import">选择本地文件<input type="file" accept=".json,application/json" id="load"></label></details>
+</section></form><p id="notice" role="status" aria-live="polite"></p></main>
+<script>
+"use strict";
+const PHASES={
+ groups:["常规赛（小组赛）","2026-12-18","2026-12-27"],
+ playoffs:["晋级附加及季后赛（决赛、季军赛以外）","2026-12-28","2027-01-02"],
+ jan3:["1/3 可用时段（奖牌赛等活动，具体用途待确认）","2027-01-03","2027-01-03"],
+ bounty:["个人赏金排位","2026-12-18","2027-01-03"],
+ makeup:["原 12/27 补赛意向（使用前另行确认）","2026-12-27","2026-12-27"]
+};
+const STATES={five:"固定五人已确认",sub:"含已确认替补，可按赛规凑齐五人",pending:"还在问队友",personal:"仅我本人能到"};
+const $=id=>document.getElementById(id);
+let windows=[],draftId="",revision=0;
+const labelTime=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+function notice(s){$("notice").textContent=s}
+function options(el,rows){el.replaceChildren(...rows.map(([v,label])=>new Option(label,v)))}
+function phaseAllowed(key){return key==="bounty"?$("bounty").checked:$("main").checked}
+function isTeamMode(){return $("route").value==="captain"&&$("main").checked}
+function currentStates(key){return key==="bounty"||!isTeamMode()?["personal"]:["five","sub","pending"]}
+function syncPhase(){
+ const key=$("phase").value;if(!key){$("add").disabled=true;return}
+ $("add").disabled=false;const [,first,last]=PHASES[key];$("date").min=first;$("date").max=last;
+ if(!$("date").value||$("date").value<first||$("date").value>last)$("date").value=first;
+ options($("lineup"),currentStates(key).map(v=>[v,STATES[v]]));
+ $("phaseHelp").textContent=key==="bounty"?"赏金仅使用个人时间，到场可另排五人。":isTeamMode()?"只有已确认的五人整窗可用于拟排。替补须符合名单规定。":"这是个人意向。成队后由队长重新申报五人整窗。";
+}
+function sync(){
+ const old=$("phase").value;options($("phase"),Object.keys(PHASES).filter(k=>k!=="makeup"&&phaseAllowed(k)).map(k=>[k,PHASES[k][0]]));
+ if(phaseAllowed(old)&&PHASES[old])$("phase").value=old;
+ $("teamLabel").hidden=$("route").value==="solo"||!$("main").checked;$("typesBox").hidden=!isTeamMode();$("codeLabel").hidden=$("route").value!=="member"||!$("main").checked;
+ $("routeHint").textContent=!$("main").checked?"只参加赏金也能先登记。个人分路、时间与主赛分开记录。":({solo:"散人可以先报昵称和意向。个人时段供找队参考；五人确认、指定队长后再填整队时间。",member:"填写队名或队伍代号。把自己的可用时间告诉队长，整队以队长核实的来报。",captain:"请先向队员确认五人能否整场到。暂未集齐可先导出报名意向，稍后补齐队伍时间。"}[$("route").value]);
+ syncPhase();render();
+}
+function validWindow(x){
+ const f=PHASES[x.phase];if(!f||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||x.date<f[1]||x.date>f[2])return false;
+ return ["primary","backup"].includes(x.priority)&&Object.hasOwn(STATES,x.lineup)&&Number.isInteger(x.start)&&Number.isInteger(x.end)&&x.start>=0&&x.end<=1440&&x.start<x.end&&x.start%15===0&&x.end%15===0;
+}
+function active(x){return phaseAllowed(x.phase)&&currentStates(x.phase).includes(x.lineup)}
+function render(){const list=$("bands");list.replaceChildren();for(const [i,w] of windows.entries()){
+ const row=document.createElement("li"),s=document.createElement("span"),b=document.createElement("button");s.textContent=(active(w)?"":"［与当前身份/意向不符，导出前移除或改回］ ")+w.date+" "+labelTime(w.start)+"–"+labelTime(w.end)+" · "+PHASES[w.phase][0]+" · "+(w.priority==="primary"?"首选":"备用")+" · "+STATES[w.lineup];b.type="button";b.textContent="移除";b.onclick=()=>{windows.splice(i,1);render()};row.append(s,b);list.append(row)}
+ const n=windows.filter(w=>w.phase==="groups"&&w.priority==="primary"&&["five","sub"].includes(w.lineup)&&active(w)).length;
+ $("cap").textContent=isTeamMode()?"已填 "+n+" 个五人确认的小组首选窗。四队组每队需容纳 3 个 BO3，三队组需容纳 2 个，有余力请另给至少一个不重叠备用窗。赛务还要核对手、房间和裁判；窗口条数不等于场数。":"个人时段用于找队或赏金匹配。队员各自有空的时间不能直接拼成整队确认。";
+}
+for(const [el,first,last,select] of [["start",0,1425,18*60],["end",15,1440,20*60]]){options($(el),Array.from({length:(last-first)/15+1},(_,i)=>{const v=first+i*15;return [v,labelTime(v)]}));$(el).value=select}
+$("add").onclick=()=>{const w={phase:$("phase").value,date:$("date").value,start:Number($("start").value),end:Number($("end").value),priority:$("priority").value,lineup:$("lineup").value};
+ if(!validWindow(w)){notice("请核对日期与起止；同一行结束须晚于开始，跨午夜分日填。");return}
+ if(w.date==="2026-12-18"&&w.start<18*60){notice("12/18 晚开赛，首日可填北京时间 18:00 起的时段。");return}
+ if(windows.some(x=>x.date===w.date&&x.phase===w.phase&&x.start===w.start&&x.end===w.end)){notice("这项用途已填过相同时段，请先移除原行再修改确认状态。");return}
+ windows.push(w);render();notice("已加入时间。如需保存，请导出本次填写。")};
+for(const id of ["route","main","bounty"])$(id).addEventListener("change",sync);
+$("phase").addEventListener("change",syncPhase);
+function exportDraft(now){
+ const name=$("nick").value.trim(),hasTeam=!$("teamLabel").hidden,team=hasTeam?$("team").value.trim():"";
+ if(!name)throw Error("请填写比赛昵称。");if(!$("main").checked&&!$("bounty").checked)throw Error("请选择主赛或个人赏金排位。");
+ if(isTeamMode()&&!team)throw Error("请填写队名或赛务给的队伍代号。");if(windows.some(w=>!active(w)))throw Error("请先移除与当前身份或玩法不符的时间，或恢复原选择。");
+ if(!draftId)draftId=crypto.randomUUID();const confirmed=windows.some(w=>w.phase==="groups"&&w.priority==="primary"&&["five","sub"].includes(w.lineup));
+ return {schema:"zsc.intake.offline.v1",id:draftId,revision:revision+1,createdForRevisionAt:now,timeZone:"Asia/Shanghai",name,contact:$("contact").value.trim(),joinCode:$("codeLabel").hidden?"":$("joinCode").value.trim(),route:$("route").value,team,main:$("main").checked,bounty:$("bounty").checked,lane:$("lane").value,client:$("client").value,rosterTypes:isTeamMode()?[...$("cats").querySelectorAll("input:checked")].map(x=>x.value):[],status:isTeamMode()?(confirmed?"有待试排的整队窗":"待补五人整窗"):"个人意向",windows};
+}
+$("copySummary").onclick=async()=>{
+ try{
+   const rec=exportDraft(new Date().toISOString());
+   const routeText={solo:"个人报名（申请组队）",captain:"队伍报名（队长建队）",member:"队伍报名（队员加入）"};
+   const lines=["宗师杯 S2 报名意向 · 待提交","比赛昵称："+rec.name,"报名方式："+routeText[rec.route]];
+   if(rec.team)lines.push("队名："+rec.team);
+   if(rec.joinCode)lines.push("入队码："+rec.joinCode);
+   if(rec.contact)lines.push("联系方式："+rec.contact);
+   if(rec.bounty)lines.push("参加个人赏金排位");
+   const text=lines.join("\n");
+   try{await navigator.clipboard.writeText(text);$("copyFallback").hidden=true;notice("摘要已复制。私下交给赛务，取得正式回执后完成报名。");}
+   catch{$("summaryText").value=text;$("copyFallback").hidden=false;$("summaryText").focus();$("summaryText").select();notice("请复制选中的报名摘要。");}
+ }catch(err){notice(err.message);}
+};
+$("intake").onsubmit=e=>{e.preventDefault();try{const rec=exportDraft(new Date().toISOString()),url=URL.createObjectURL(new Blob([JSON.stringify(rec,null,2)],{type:"application/json;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="宗师杯填窗-"+rec.id.slice(0,8)+"-v"+rec.revision+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);revision=rec.revision;$("saved").textContent="已导出本地 v"+revision+"。还未提交给赛事方。";notice("文件已生成，可继续修改并导出下一版。")}catch(err){notice(err.message)}};
+function importDraft(x){
+ // Older exports offered 1/3 as an ordinary playoff day. Keep the availability
+ // and receipt without booking it as a playoff or assuming medal qualification.
+ if(Array.isArray(x.windows))x.windows=x.windows.map(w=>w?.phase==="playoffs"&&w.date==="2027-01-03"?{...w,phase:"jan3"}:w);
+ if(x.schema!=="zsc.intake.offline.v1"||x.timeZone!=="Asia/Shanghai"||typeof x.id!=="string"||!/^[-a-f0-9]{36}$/i.test(x.id)||!Number.isInteger(x.revision)||x.revision<1||typeof x.main!=="boolean"||typeof x.bounty!=="boolean"||!["solo","member","captain"].includes(x.route)||typeof x.name!=="string"||x.name.length>36||typeof x.team!=="string"||x.team.length>48||!Array.isArray(x.windows)||!x.windows.every(w=>w&&validWindow(w))||!Array.isArray(x.rosterTypes))throw Error("不是可识别的本地报名文件。");
+ if((x.contact!==undefined&&(typeof x.contact!=="string"||x.contact.length>96))||(x.joinCode!==undefined&&(typeof x.joinCode!=="string"||x.joinCode.length>24)))throw Error("请检查导入文件的联系方式或入队码。");
+ $("nick").value=x.name;$("contact").value=x.contact||"";$("joinCode").value=x.joinCode||"";$("route").value=x.route;$("team").value=x.team;$("main").checked=x.main;$("bounty").checked=x.bounty;$("copyFallback").hidden=true;
+ for(const key of ["lane","client"])$(key).value=[...$(key).options].some(o=>o.value===x[key])?x[key]:$(key).options[0].value;
+ for(const c of $("cats").querySelectorAll("input"))c.checked=x.rosterTypes.includes(c.value);
+ windows=x.windows;draftId=x.id;revision=x.revision;sync();$("saved").textContent="已加载本地 v"+revision+"。";notice("可以继续修改；请重新导出保存。")
+}
+$("load").onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>1024*1024)throw Error("文件过大，请使用本表导出的 JSON。");if(($("nick").value||windows.length||draftId)&&!confirm("用选中的文件替换当前填写？"))return;importDraft(JSON.parse(await f.text()))}catch(err){notice(err.message)}finally{e.target.value=""}};
+$("clear").onclick=()=>{if(!confirm("清空尚在本页的填写？已导出的文件仍保留。"))return;$("intake").reset();windows=[];draftId="";revision=0;$("saved").textContent="";$("summaryText").value="";$("copyFallback").hidden=true;$("start").value=1080;$("end").value=1200;sync();notice("本页已清空。")};
+try {
+ const storageKey="zongshi-cup-site:s2:draft-transfer";
+ const transferred=JSON.parse(sessionStorage.getItem(storageKey));
+ sessionStorage.removeItem(storageKey);
+ if(transferred&&["solo","captain","member"].includes(transferred.route)){
+   $("route").value=transferred.route;
+   for(const [id,field] of [["nick","name"],["contact","contact"],["team","teamName"],["joinCode","joinCode"]]){
+     if(typeof transferred[field]==="string")$(id).value=transferred[field].slice(0,$(id).maxLength);
+   }
+ }
+} catch { /* A fresh offline draft also works when tab storage is unavailable. */ }
+sync();
+</script></body></html>

@@ -1,11 +1,5 @@
-# site/（生成产物，勿手改）
+# 宗师杯赛事官网
 
-由 `src/build_site.py` 从 `data/site_data.json` 生成。修改请改数据或模板后重跑：
+[访问主页](https://shengjunqi.github.io/zongshi-cup-site/) · [赛季中心](season-2/) · [报名入口](join/) · [历史档案](history.html)
 
-```
-python src/prepare_data.py
-python src/build_site.py
-python src/take_shots.py   # 截图到 ../shots/
-```
-
-本地预览：双击 `index.html`。本目录是 M1 样板，**不代表获准公开**。
+这是宗师杯 S2 官方网站公开部分。静态源在主分支的 `site/`；发布分支根目录包含对应文件。历史单场战报、选手样板及来源说明保留原地址。需要服务端保存的报名、队伍和回执由报名页面接入，不写入静态发布仓库。
