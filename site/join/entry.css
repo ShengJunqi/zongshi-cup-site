@@ -1,0 +1,33 @@
+.entry-nav{margin-left:auto;display:flex;gap:1.2rem;align-items:center}
+.entry-nav a{padding:10px 0;color:var(--muted)}
+.entry-nav [aria-current=page]{color:var(--gold2)}
+.entry-wrap{width:min(840px,100%);margin:0 auto;padding:0 clamp(16px,4vw,36px) 48px}
+.entry-wrap .hero{padding:clamp(28px,6vw,54px) 0 8px}
+.entry-card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:clamp(16px,4vw,30px);margin:14px 0;scroll-margin-top:5.5rem}
+.entry-card p{margin:.4rem 0 1rem}
+.entry-card h3{margin-top:0}
+.entry-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.entry-routes p,.entry-note{color:var(--muted)}
+.entry-card .entry-note{font-size:.92rem;margin:.8rem 0 0}
+.entry-primary,.entry-secondary{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--gold2);border-radius:6px;padding:8px 17px;font-weight:650}
+.entry-primary{background:var(--gold2);color:#231c10}
+.entry-actions{display:flex;flex-wrap:wrap;gap:8px 18px}
+.entry-actions a{padding:4px 0;scroll-margin-top:5.5rem}
+.entry-card fieldset{border:0;padding:0;margin:0 0 .75rem;min-width:0}
+.entry-card fieldset legend{margin-bottom:.4rem;font-weight:600}
+.entry-card label{display:block;font-weight:600;margin:0 0 .85rem}
+.entry-card [hidden]{display:none!important}
+.entry-routes label{background:var(--panel2);border:1px solid var(--line);border-radius:.4rem;padding:.7rem;margin:0;cursor:pointer}
+.entry-routes label:has(:checked){border-color:var(--gold2)}
+.entry-routes label small{display:block;font-size:.85rem;font-weight:400;color:var(--muted)}
+.entry-card input:not([type=radio]),.entry-card textarea{display:block;width:100%;min-height:42px;font:inherit;margin-top:.25rem;background:#10151f;color:var(--text);border:1px solid #748094;border-radius:5px;padding:.45rem .7rem}
+.entry-card input[type=radio]{accent-color:var(--gold);margin-right:.5rem}
+.entry-card textarea{min-height:6rem}
+.entry-card button{font:inherit;cursor:pointer}
+.entry-card button.entry-secondary{background:transparent;color:var(--gold2)}
+.entry-card button:disabled{opacity:.55;cursor:wait}
+.entry-card p[role=status]{white-space:pre-line}
+.entry-card input:focus-visible,.entry-card textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+#receipt{font-family:monospace}
+.entry-wrap footer{margin-top:1.6rem}
+@media(max-width:560px){.entry-routes{grid-template-columns:1fr;gap:.4rem}.entry-card{border-radius:9px}.entry-actions{flex-direction:column;align-items:flex-start;gap:.15rem}.entry-wrap .hero h1{font-size:clamp(28px,7vw,36px)}}

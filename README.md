@@ -1,5 +1,15 @@
 # 宗师杯赛事网站
 
+## S2 冬季赛官网
+
+[赛事首页](https://shengjunqi.github.io/zongshi-cup-site/) · [报名入口](https://shengjunqi.github.io/zongshi-cup-site/join/) · [赛制与奖金](https://shengjunqi.github.io/zongshi-cup-site/season-2/) · [转播与 BP](https://shengjunqi.github.io/zongshi-cup-site/broadcast/) · [赛后数据](https://shengjunqi.github.io/zongshi-cup-site/data/) · [英雄图鉴](https://shengjunqi.github.io/zongshi-cup-site/heroes/)
+
+本届在北京时间 12 月 18 日晚开赛，常规赛打到 12 月 27 日。除季军赛、决赛外，主赛在 2027 年 1 月 3 日前完成。赛事采用《王者荣耀》国服。报名状态及回执入口请以报名页面提示为准。
+
+`main` 的 [site/](site/) 保留可独立托管的整站版本。GitHub Pages 从 [gh-pages](https://github.com/ShengJunqi/zongshi-cup-site/tree/gh-pages) 根目录发布。运行 `python src/build_site.py` 重新生成首页、赛程和历史比赛页面；分区功能的 HTML、CSS、JavaScript 在对应目录直接维护。发布时同步 `site/` 到 `gh-pages`，勿复制私有报名库或填写记录。
+
+## 往届建设档案
+
 > 网站从「历史战报展示」调整为「宗师杯的持续办赛入口」：了解赛事 → 查看公告与赛程 → 参加比赛 → 查看结果与个人档案 → 继续参赛。
 > 当前阶段：**M1 样板**（2026-10-31 起）｜主视觉：**A 夜战金**（Jason 拍板）
 

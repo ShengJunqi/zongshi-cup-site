@@ -13,6 +13,7 @@ from __future__ import annotations
 import html
 import json
 from pathlib import Path
+from season_portal import historical_copy, write_season_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "site_data.json"
@@ -251,6 +252,7 @@ class Site:
 <meta property="og:description" content="{esc(desc)}"/>
 <meta property="og:type" content="website"/>
 <link rel="stylesheet" href="{self.prefix}assets/theme.css"/>
+<link rel="icon" type="image/x-icon" sizes="32x32" href="{self.prefix}favicon.ico"/>
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
@@ -260,7 +262,7 @@ class Site:
 <main class="wrap">
 {body}
 <footer class="footer">
-  宗师杯 · 学生自行组织的王者荣耀国际服赛事（非校队）｜本页为 M1 样板，不是正式赛事公告。<br/>
+  宗师杯 · 往届资料｜<a href="{self.prefix}index.html">S2 赛事首页</a> · <a href="{self.prefix}join/">本届报名入口</a>。<br/>
   数据来源见 <a href="{self.prefix}sources.html">来源与核对</a>；只公开游戏昵称与游戏数据，不公开真实姓名/学校。
   发现错误或希望隐藏数据，请联系 Jason（由运营人工处理）。<br/>
   本页由 Jason 的 AI 小助手（DeepSeek）生成 · 未确认信息标「待核实 / 待公布」。
@@ -728,7 +730,8 @@ h1{{font-size:52px;letter-spacing:2px;line-height:1.1}}
 .foot{{position:absolute;left:48px;right:48px;bottom:34px;padding-top:10px;border-top:none;font-size:12.5px;color:#aab1c2;line-height:1.8}}
 .foot b{{color:#e8a832;font-weight:600}}
 .qr{{width:120px;height:120px;border:1px dashed #263044;border-radius:10px;display:grid;place-items:center;text-align:center;font-size:11px;color:#aab1c2;line-height:1.5}}
-</style></head>
+</style><link rel="icon" type="image/x-icon" sizes="32x32" href="favicon.ico"/>
+</head>
 <body>
 <div class="top">
   <div class="brand"><div class="seal">宗</div><div><b>宗师杯</b><span>学生自己组的擂台</span></div></div>
@@ -767,9 +770,10 @@ h1{{font-size:52px;letter-spacing:2px;line-height:1.1}}
         (SITE / "players").mkdir(exist_ok=True)
         (SITE / "assets" / "theme.css").write_text(CSS, encoding="utf-8")
         self.prefix = ""
-        (SITE / "index.html").write_text(self.page_index(), encoding="utf-8")
-        (SITE / "event.html").write_text(self.page_event(), encoding="utf-8")
-        (SITE / "schedule.html").write_text(self.page_schedule(), encoding="utf-8")
+        (SITE / "history.html").write_text(historical_copy(self.page_index()), encoding="utf-8")
+        (SITE / "history-event.html").write_text(historical_copy(self.page_event()), encoding="utf-8")
+        (SITE / "history-schedule.html").write_text(historical_copy(self.page_schedule()), encoding="utf-8")
+        write_season_pages(SITE)
         (SITE / "sources.html").write_text(self.page_sources(), encoding="utf-8")
         self.prefix = "../"
         (SITE / "matches" / "s2-first.html").write_text(self.page_match(), encoding="utf-8")

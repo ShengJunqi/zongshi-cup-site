@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://zongshi-cup-entry.soundhorse9.chatgpt.site; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#0a0d14">
+  <title>宗师杯报名网站 · 冬季赛</title>
+  <meta name="description" content="宗师杯冬季赛个人与队伍报名、报名回执和北京时间填窗。">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="./entry.css">
+  <script defer src="./registration.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-in">
+    <a class="brand" href="../"><div class="seal" aria-hidden="true">宗</div><div><b>宗师杯</b><span>第二届冬季赛</span></div></a>
+    <nav aria-label="主导航" class="entry-nav"><a href="../">赛事首页</a><a aria-current="page" href="./">报名</a></nav>
+  </div></header>
+  <main class="entry-wrap">
+    <header class="hero"><h1>宗师杯报名网站</h1>
+      <p class="lead">《王者荣耀》国服 5v5。个人可以报名找队，整队可以由队长建队，再邀请队员加入。</p>
+    </header>
+    <section aria-labelledby="enroll-title" id="enroll" class="entry-card">
+      <h2 id="enroll-title">个人与队伍报名</h2>
+      <p>选择你的报名方式。只有你点击提交时，填写的信息才会发给赛务。</p>
+      <form id="entry-form" hidden>
+        <fieldset><legend>报名方式</legend><div class="entry-routes">
+          <label><input type="radio" name="route" value="solo" checked>个人报名<small>赛务协助组队</small></label>
+          <label><input type="radio" name="route" value="captain">队长建队<small>回执中附队员入队码</small></label>
+          <label><input type="radio" name="route" value="member">队员加入<small>使用队长提供的入队码</small></label>
+        </div></fieldset>
+        <label>比赛昵称或姓名<input name="name" required maxlength="36" autocomplete="off"></label>
+        <label>一种联系方式<input name="contact" required maxlength="96" placeholder="微信或可收私信的账号" autocomplete="off"></label>
+        <label id="team-name" hidden>队名<input name="teamName" maxlength="40" autocomplete="off"></label>
+        <label id="team-code" hidden>队长提供的入队码<input name="joinCode" maxlength="24" autocomplete="off"></label>
+        <div class="entry-actions"><button class="entry-primary" id="submit-entry">提交给赛务</button>
+          <button class="entry-secondary" id="copy-draft" type="button">复制待提交摘要</button></div>
+        <p class="entry-note">正式收件成功后会显示私人回执。仅复制摘要时，资料不会发送给赛务。</p>
+      </form>
+      <noscript><p>可打开独立报名网站填写。</p></noscript>
+      <p id="entry-result" role="status" aria-live="polite"></p>
+      <div id="receipt-panel" hidden><label><span id="receipt-label">私人查询码</span><input id="receipt" readonly autocomplete="off"></label>
+        <div class="entry-actions"><button id="copy-key" class="entry-secondary" type="button">复制查询码</button>
+          <button id="new-entry" class="entry-secondary" type="button">为另一位选手开始报名</button></div>
+        <p id="team-result" class="entry-note"></p>
+      </div>
+      <div id="clipboard-box" hidden><label>长按选择并复制<textarea id="clipboard-text" readonly></textarea></label></div>
+      <p class="entry-note"><a data-official="enroll" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#enroll">打开独立报名网站</a></p>
+    </section>
+    <section aria-labelledby="prepare-title" class="entry-card">
+      <h2 id="prepare-title">如果正式报名页打不开</h2>
+      <p>可以先在本站准备报名信息和北京时间空档，再复制报名摘要或导出待提交文件。已在宗师杯活动群的同学可以私下交给赛务核对。首次参赛的同学也可以通过宗师杯官方 B 站主页查看通知、联系赛务。</p>
+      <a id="open-draft" class="entry-secondary" href="./prepare.html">准备资料与可打时段</a>
+      <p class="entry-note"><a href="https://space.bilibili.com/486709734" rel="external noreferrer">宗师杯 B 站 · 查看官方报名通知</a></p>
+    </section>
+    <section aria-labelledby="account-title" class="entry-card">
+      <h2 id="account-title">已报名选手</h2>
+      <p>用自己的私人回执查询是否已登记。队长可在独立报名网站更新队伍时段。</p>
+      <form id="lookup-form" hidden><label>私人报名回执或待核对的查询码<input name="key" required minlength="48" maxlength="48" pattern="[a-fA-F0-9]{48}" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="entry-secondary" type="submit">查询报名状态</button></form>
+      <p id="lookup-result" role="status" aria-live="polite"></p>
+      <div class="entry-actions">
+        <a data-official="enroll" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#enroll">在独立报名网站修改或撤回</a>
+        <a id="availability" data-official="availability" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#availability">队长填写时段</a>
+        <a id="survey" data-official="survey" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#survey">自愿参赛调研</a>
+      </div>
+    </section>
+    <footer><a href="../">赛事首页</a> · <a id="format" href="../season-2/">本届赛制</a> · <a id="calendar" data-official="calendar" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#calendar">独立站赛历</a></footer>
+  </main>
+</body>
+</html>
