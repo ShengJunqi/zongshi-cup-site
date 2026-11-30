@@ -26,6 +26,14 @@ h1,h2,p,dl,dd,ol{margin:0}h1{font-size:clamp(2.75rem,6vw,5.5rem);letter-spacing:
 .standings-empty td{color:var(--soft);padding-block:20px}
 .partner-checklist ol{margin:8px 0 16px;padding-inline-start:1.5rem;color:var(--soft)}
 .partner-checklist li+li{margin-top:7px}
+.market{margin:32px 0}.market h2{margin:0 0 12px}
+.market label{display:inline-flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:.94rem}
+.market label[hidden]{display:none}
+.market select{min-height:42px;padding:0 12px;font:inherit;color:var(--ink);background:var(--pane);border:1px solid var(--line);border-radius:5px}
+.market .feature-row{margin:14px 0}
+.market article h3{margin:0 0 8px;font-size:1.2rem}
+.market article p{margin:7px 0}.market article a{margin-top:10px}
+#market-status{margin-top:10px;color:var(--soft)}
 @media(max-width:850px){.mastnav{gap:14px}.tools{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){.mast-inner,.shell,.arena-copy,.foot{width:calc(100% - 36px)}.mast-inner{flex-wrap:wrap;gap:0;padding:9px 0 0}.mastnav{order:3;width:100%;justify-content:space-between;gap:4px;overflow-x:auto;font-size:.82rem}.mastnav a{min-height:40px}.entry-link{padding:4px 12px}.arena{background-position:69% center}.arena:before{background:linear-gradient(90deg,#0a1117ed,#0c151ab8 45%,#10182059 75%,#0000)}.arena-copy{padding:42px 0 34px}.arena .intro{max-width:60%;font-size:.96rem}.actions{margin-top:18px;gap:8px}.button{padding:8px 13px;font-size:.93rem}.season-numbers{padding:19px 0 20px;grid-template-columns:1.3fr 1fr .75fr}.season-numbers>div+div{padding-left:10px}.season-numbers dt{font-size:.71rem}.season-numbers dd{font-size:clamp(1rem,4.5vw,1.5rem)}.tools{padding:22px 0;gap:9px}.tools a,.feature-row article{padding:14px}.tools small{font-size:.76rem}.tools p{font-size:.85rem}.archive-block{display:block;padding:20px 0}.archive-links{margin-top:12px;gap:10px}.feature-row{grid-template-columns:1fr}.time-list li{grid-template-columns:1fr;gap:0}.foot{gap:10px}}
 @media(max-width:360px){.mast-inner,.shell,.arena-copy,.foot{width:calc(100% - 26px)}.tools{grid-template-columns:1fr}.mastnav{font-size:.76rem}.archive-links{grid-template-columns:1fr}.arena .intro{max-width:76%}}

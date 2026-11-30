@@ -13,13 +13,19 @@
 <a class="entry-link" href="join/">报名入口</a></div></header>
 <main id="main">
 <div class="shell inner"><h1>选手市场</h1>
-  <p class="intro">个人报名后可以由赛务协助组队。你也可以先准备常打分路和可打时段，方便赛务安排队伍。</p>
+  <p class="intro">找一支招募你分路的队伍，填完个人报名后申请加入。队长通过后，用私人回执就能查到你的队伍。</p>
   <div class="actions"><a class="button gold" href="join/#enroll">个人报名找队</a>
-  <a class="button outline" href="join/prepare.html">准备分路与时段</a></div>
-  <div class="feature-row">
-    <article><h2>自由选手与招募</h2><p>暂无公开招募。选手同意公开后，可展示比赛昵称、主次分路和可打时段。</p></article>
-    <article><h2>季后赛补强</h2><p>小组赛结束后，各组第一可以轮流邀请一位愿意继续参赛的已淘汰选手。</p><a class="textlink" href="season-2/#groups">查看规则</a></article>
-  </div>
+  <a class="button outline" href="join/#account-title">队长管理名单和招募</a></div>
+  <section class="market" aria-labelledby="market-title">
+    <h2 id="market-title">正在招募的队伍</h2>
+    <label id="market-filter" hidden>按分路筛选 <select id="market-lane"><option value="">全部分路</option></select></label>
+    <p id="market-status" role="status" aria-live="polite">正在加载招募信息…</p>
+    <div id="market-teams" class="feature-row"></div>
+    <noscript><p>启用 JavaScript 后可查看招募，或直接从报名入口提交个人资料。</p></noscript>
+  </section>
+  <p class="archive-note">已经拿到队长的入队码？直接去报名页选「凭码入队」。已经个人报名的选手，先打开自己的私人回执，再输入入队码。</p>
+  <p class="archive-note">季后赛补强另按<a class="textlink" href="season-2/#groups">赛事规则</a>执行。</p>
+  <script type="module" src="join/market.js?v=2"></script>
 </div></main>
 <footer class="foot"><div><b>宗师杯</b><span>学生自办 · 王者荣耀国服</span></div>
 <nav aria-label="更多资料"><a href="event.html">赛事概览</a><a href="season-2/#coverage">参赛工具</a>

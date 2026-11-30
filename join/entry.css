@@ -30,4 +30,17 @@
 .entry-card input:focus-visible,.entry-card textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #receipt{font-family:monospace}
 .entry-wrap footer{margin-top:1.6rem}
+.entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.entry-card .entry-group{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.entry-card legend{padding-inline-end:6px;color:var(--gold2)}
+.entry-card input[type=checkbox]{width:auto;min-height:0;display:inline-block;margin:0 .25rem 0 0;accent-color:var(--gold2)}
+.entry-card select{width:100%;min-height:42px;margin-top:.25rem;padding:.4rem .55rem;font:inherit;background:#10151f;color:var(--text);border:1px solid #748094;border-radius:5px}
+.entry-checks,.entry-shortcuts{display:flex;flex-wrap:wrap;gap:8px 16px}
+.entry-checks label{margin:0;font-weight:500}
+.entry-card .entry-tip{margin:.25rem 0 .85rem;padding:.6rem .75rem;border-left:3px solid var(--gold);color:var(--text)}
+.entry-card .roster-list{padding-left:1.4rem}
+.entry-card .roster-list li{padding:4px 0;overflow-wrap:anywhere}
+.entry-card .application-row{padding:10px 0;border-top:1px solid var(--line)}
+.entry-card .application-row p{margin:0 0 .4rem}
+@media(max-width:510px){.entry-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.entry-routes{grid-template-columns:1fr;gap:.4rem}.entry-card{border-radius:9px}.entry-actions{flex-direction:column;align-items:flex-start;gap:.15rem}.entry-wrap .hero h1{font-size:clamp(28px,7vw,36px)}}
