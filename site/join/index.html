@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="./entry.css">
   <link rel="stylesheet" href="../assets/site-brand.css">
-  <script type="module" src="./registration.js?v=2"></script>
+  <script type="module" src="./registration.js?v=3"></script>
   <script src="./wechat-group.js" defer></script>
 </head>
 <body>
@@ -33,7 +33,7 @@
       <p id="market-intent" class="entry-tip" hidden></p>
       <form id="entry-form" hidden>
         <fieldset><legend>报名方式</legend><div class="entry-routes">
-          <label><input type="radio" name="route" value="solo" checked>个人找队<small>报名后可申请正在招人的队伍</small></label>
+          <label><input type="radio" name="route" value="solo" checked>个人找队<small>报名后可以申请入队或接收邀请</small></label>
           <label><input type="radio" name="route" value="captain">队长建队<small>队伍还没凑齐也可以建队</small></label>
           <label><input type="radio" name="route" value="member">凭码入队<small>已有队长给你的入队码</small></label>
         </div></fieldset>
@@ -97,7 +97,8 @@
         <div class="entry-actions"><button id="copy-key" class="entry-secondary" type="button">复制查询码</button>
           <button id="edit-entry" class="entry-secondary" type="button" hidden>修改选手资料</button>
           <button id="new-entry" class="entry-secondary" type="button">为另一位选手开始报名</button></div>
-        <p id="team-result" class="entry-note"></p>
+        <div id="team-result" class="entry-note"></div>
+        <p><a id="invite-jump" href="#team-invitations" hidden>查看组队邀请与留言</a></p>
       </div>
       <div id="clipboard-box" hidden><label>长按选择并复制<textarea id="clipboard-text" readonly></textarea></label></div>
     </section>
@@ -110,6 +111,35 @@
       <h3>入队申请</h3>
       <div id="incoming-applications"></div>
       <p id="roster-result" role="status" aria-live="polite"></p>
+    </section>
+    <section id="team-invitations" class="entry-card" hidden aria-labelledby="invite-title">
+      <div class="invite-heading"><h2 id="invite-title">组队邀请</h2>
+        <button class="entry-secondary" id="refresh-invites" type="button">刷新邀请</button>
+      </div>
+      <p id="invite-owner-text" class="entry-note"></p>
+      <div id="roster-listing" hidden>
+        <p id="roster-listing-state"></p>
+        <button id="roster-listing-switch" class="entry-secondary" type="button">接受组队邀请</button>
+      </div>
+      <div id="recruitable-wrap" hidden>
+        <h3>可招募个人选手</h3>
+        <button id="load-recruitable" class="entry-secondary" type="button">查看可邀选手</button>
+        <div id="recruitable-list"></div>
+      </div>
+      <div id="invite-incoming" hidden><h3>收到的邀请</h3><div data-invites></div></div>
+      <div id="invite-outgoing" hidden><h3>发出的邀请</h3><div data-invites></div></div>
+      <p id="invite-status" role="status" aria-live="polite"></p>
+      <div id="invite-chat" class="invite-chat" hidden>
+        <div class="invite-heading"><h3 id="invite-chat-title">组队留言</h3>
+          <button class="entry-secondary" id="invite-chat-refresh" type="button">刷新留言</button>
+        </div>
+        <ol id="invite-chat-log" class="invite-chat-log" aria-label="两方组队留言"></ol>
+        <form id="invite-chat-form">
+          <label>留言<textarea name="message" rows="2" maxlength="400" required></textarea></label>
+          <button class="entry-primary" type="submit">发送留言</button>
+        </form>
+        <p id="invite-chat-status" role="status" aria-live="polite"></p>
+      </div>
     </section>
     <section aria-labelledby="find-team-title" id="find-team" class="entry-card" hidden>
       <h2 id="find-team-title">找队或入队</h2>
@@ -147,7 +177,7 @@
     </section>
     <section aria-labelledby="account-title" class="entry-card">
       <h2 id="account-title">已报名选手</h2>
-      <p>用私人回执打开名下报名，查看队伍或申请进度。旧回执也可以查询并补齐资料。</p>
+      <p>用私人回执打开名下报名，查看队伍、申请或收到的组队邀请。旧回执也可以查询并补齐资料。</p>
       <form id="lookup-form" hidden><label>私人报名回执或待核对的查询码<input name="key" required minlength="48" maxlength="48" pattern="[a-fA-F0-9]{48}" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="entry-secondary" type="submit">打开我的报名</button></form>
       <p id="lookup-result" role="status" aria-live="polite"></p>
       <div class="entry-actions">

@@ -40,3 +40,11 @@ body{margin:0;background:radial-gradient(100% 55% at 90% -10%,#24303c 0,transpar
   .venue-main{padding-inline:12px}
   .metric-notes dl{grid-template-columns:1fr}
 }
+
+.production-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.production-grid article{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.production-grid article p{flex:1;line-height:1.6;margin:0 0 8px}
+.venue-main .venue-action{display:inline-block;padding:.5rem .8rem;text-decoration:none;border:1px solid #9e8051;border-radius:.45rem;font-weight:660;background:#2d2926}
+.venue-main .venue-action:hover,.venue-main .venue-action:focus-visible{background:#493c2b}
+.solo-practice{margin-top:22px}
+@media(max-width:720px){.production-grid{grid-template-columns:1fr}.production-grid article p{max-width:34rem}}

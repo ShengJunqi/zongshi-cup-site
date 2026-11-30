@@ -24,7 +24,10 @@ export async function teamApi(action, receipt, payload) {
       error.status = reply.status;
       throw error;
     }
-    if (action === "market" ? !Array.isArray(record.teams) : !/^p[a-f0-9]{24}$/.test(record.id)) throw new Error();
+    const valid = action === "market" ? Array.isArray(record.teams)
+      : action === "conversation" ? Array.isArray(record.messages) && typeof record.writable === "boolean"
+      : /^p[a-f0-9]{24}$/.test(record.id);
+    if (!valid) throw new Error();
     return record;
   } catch (error) {
     if (error.status) throw error;
