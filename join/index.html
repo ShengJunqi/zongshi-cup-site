@@ -11,16 +11,21 @@
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="./entry.css">
+  <link rel="stylesheet" href="../assets/site-brand.css">
   <script defer src="./registration.js"></script>
 </head>
 <body>
   <header class="topbar"><div class="topbar-in">
-    <a class="brand" href="../"><div class="seal" aria-hidden="true">宗</div><div><b>宗师杯</b><span>第二届冬季赛</span></div></a>
+    <div class="site-brand-group">
+      <a class="site-back" href="../" aria-label="返回首页">返回</a>
+      <a class="brand" href="../"><img class="site-logo" src="../assets/bilibili-avatar.webp" width="36" height="36" alt=""><div><b>宗师杯</b><span>第二届冬季赛</span></div></a>
+    </div>
     <nav aria-label="主导航" class="entry-nav"><a href="../">赛事首页</a><a aria-current="page" href="./">报名</a></nav>
   </div></header>
   <main class="entry-wrap">
     <header class="hero"><h1>宗师杯报名网站</h1>
       <p class="lead">《王者荣耀》国服 5v5。个人可以报名找队，整队可以由队长建队，再邀请队员加入。</p>
+      <a href="#prepare">提交遇到网络问题？先保存报名资料</a>
     </header>
     <section aria-labelledby="enroll-title" id="enroll" class="entry-card">
       <h2 id="enroll-title">个人与队伍报名</h2>
@@ -49,7 +54,7 @@
       <div id="clipboard-box" hidden><label>长按选择并复制<textarea id="clipboard-text" readonly></textarea></label></div>
       <p class="entry-note"><a data-official="enroll" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#enroll">打开独立报名网站</a></p>
     </section>
-    <section aria-labelledby="prepare-title" class="entry-card">
+    <section aria-labelledby="prepare-title" id="prepare" class="entry-card">
       <h2 id="prepare-title">如果正式报名页打不开</h2>
       <p>可以先在本站准备报名信息和北京时间空档，再复制报名摘要或导出待提交文件。已在宗师杯活动群的同学可以私下交给赛务核对。首次参赛的同学也可以通过宗师杯官方 B 站主页查看通知、联系赛务。</p>
       <a id="open-draft" class="entry-secondary" href="./prepare.html">准备资料与可打时段</a>
