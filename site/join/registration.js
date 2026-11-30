@@ -14,6 +14,7 @@ const form = byId("entry-form");
 const lookup = byId("lookup-form");
 const status = byId("entry-result");
 const storageName = "zongshi-cup-site:s2:private-entry";
+const pendingName = "zongshi-cup-site:s2:pending-details";
 const transferName = "zongshi-cup-site:s2:draft-transfer";
 const routeNames = {solo:"个人报名", captain:"队长建队", member:"队员加入"};
 const receiptPattern = /^[a-f0-9]{48}$/;
@@ -61,6 +62,25 @@ function readDraft() {
   return record;
 }
 
+function keepPending(data) {
+  try {
+    if (data) sessionStorage.setItem(pendingName,JSON.stringify(data));
+    else sessionStorage.removeItem(pendingName);
+  } catch { /* The form stays in memory if the browser blocks tab storage. */ }
+}
+
+function restorePending() {
+  if (!key || confirmed) return;
+  try {
+    const data = JSON.parse(sessionStorage.getItem(pendingName));
+    if (!data || !Object.hasOwn(routeNames,data.route)) return;
+    form.elements.route.value = data.route;
+    for (const field of ["name","contact","teamName","joinCode"]) {
+      if (typeof data[field] === "string") form.elements[field].value = data[field].slice(0,form.elements[field].maxLength);
+    }
+  } catch { /* A user may still type the fields again with the same receipt. */ }
+}
+
 async function copyOrSelect(value) {
   try {
     await navigator.clipboard.writeText(value);
@@ -102,6 +122,7 @@ async function postEntry(path, receipt, data) {
 function showConfirmed(me, receipt) {
   key = receipt;
   confirmed = true;
+  keepPending(null);
   remember();
   showKey();
   status.textContent = "赛务已收到报名 · " + me.name + "（" + routeNames[me.route] + "）。请保存你的私人回执。";
@@ -123,6 +144,7 @@ form.addEventListener("submit", async event => {
     key = Array.from(bytes, x => x.toString(16).padStart(2,"0")).join("");
     remember();
   }
+  keepPending(data);
   showKey();
   sending = true;
   byId("submit-entry").disabled = byId("new-entry").disabled = lookup.querySelector("button").disabled = true;
@@ -170,6 +192,7 @@ byId("new-entry").addEventListener("click", () => {
   if (sending || !confirm("请先保存原查询码。是否清空这张表，开始另一份报名？")) return;
   key = "";
   confirmed = false;
+  keepPending(null);
   remember();
   form.reset();
   syncRoute();
@@ -199,6 +222,7 @@ byId("open-draft").addEventListener("click", () => {
   try { sessionStorage.setItem(transferName,JSON.stringify(draft)); } catch { /* Offline form still opens. */ }
 });
 lookup.hidden = false;
+restorePending();
 syncRoute();
 showKey();
 if (key) status.textContent = confirmed ? "本标签页保存了之前已确认的私人回执。可在下方查询最新状态。" : "本标签页保存了一次待核对的查询码。请先核对，重试时会沿用同一码。";
