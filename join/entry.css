@@ -46,3 +46,14 @@
 @media(max-width:560px){.entry-routes{grid-template-columns:1fr;gap:.4rem}.entry-card{border-radius:9px}.entry-actions{flex-direction:column;align-items:flex-start;gap:.15rem}.entry-wrap .hero h1{font-size:clamp(28px,7vw,36px)}}
 .group-qr-open{display:inline-block;max-width:100%}
 .group-qr{display:block;max-width:100%;height:auto;background:#fff;border-radius:8px}
+
+.invite-heading {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.65rem;margin-bottom:.45rem}
+.invite-heading :is(h2,h3) {margin:0}
+#team-invitations .application-row p {overflow-wrap:anywhere}
+#team-invitations .application-row select {min-width:5.5rem}
+.invite-chat {margin-top:1rem;padding:1rem;border:1px solid #42535e;border-radius:10px}
+.invite-chat-log {margin:.85rem 0;padding:0;list-style:none;overflow-y:auto;max-height:18rem;display:grid;gap:.55rem}
+.invite-chat-log li {max-width:85%;padding:.6rem .75rem;border-radius:9px;background:#232e3a;overflow-wrap:anywhere}
+.invite-chat-log li.mine {justify-self:end;background:#193339}
+.invite-chat-log b {display:block;color:#aed8cf;font-size:.82rem}
+.invite-chat-log span {white-space:pre-wrap}

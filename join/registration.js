@@ -1,4 +1,5 @@
-import { teamApi, teamIdPattern, playerLanes, universityYears, seatLabel } from "./registration-api.js?v=2";
+import { teamApi, teamIdPattern, playerLanes, universityYears, seatLabel } from "./registration-api.js?v=3";
+import { connectInvitations, useInvitationReceipt } from "./roster-invitations.js?v=1";
 
 const byId = id => document.getElementById(id);
 const form = byId("entry-form");
@@ -246,7 +247,11 @@ function showState(state, key) {
     outbox.append(list);
   }
   syncApplication();
+  byId("invite-jump").hidden = false;
+  useInvitationReceipt(key);
 }
+
+connectInvitations(showState);
 
 async function action(button, feedback, task) {
   if (busy) return;
@@ -374,6 +379,8 @@ byId("new-entry").addEventListener("click", () => {
   if (busy || !confirm("请先保存当前回执。要清空并开始另一份报名吗？")) return;
   receipt = "";
   current = null;
+  useInvitationReceipt("");
+  byId("invite-jump").hidden = true;
   confirmed = editing = false;
   keep(pendingName, null);
   remember();
