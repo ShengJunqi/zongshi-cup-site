@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="./entry.css">
   <link rel="stylesheet" href="../assets/site-brand.css">
-  <script type="module" src="./registration.js?v=3"></script>
+  <script type="module" src="./registration.js?v=4"></script>
   <script src="./wechat-group.js" defer></script>
 </head>
 <body>
@@ -26,7 +26,7 @@
   <main class="entry-wrap">
     <header class="hero"><h1>宗师杯报名网站</h1>
       <p class="lead">《王者荣耀》国服 5v5。个人可以报名找队，整队可以由队长建队，再邀请队员加入。</p>
-      <div class="entry-shortcuts"><a href="../market.html">去选手市场找队</a><a href="#account-title">已有回执，打开我的报名</a><a href="#wechat-group">赛事微信群</a></div>
+      <div class="entry-shortcuts"><a href="../market.html">去选手市场找队</a><a href="#account-title">选手登录 · 查看邀请</a><a href="#wechat-group">赛事微信群</a></div>
     </header>
     <section aria-labelledby="enroll-title" id="enroll" class="entry-card">
       <h2 id="enroll-title">个人与队伍报名</h2>
@@ -44,6 +44,8 @@
             <option>大学预科</option><option>大一</option><option>大二</option><option>大三</option>
             <option>大四及以上</option><option>研究生</option><option>其他</option>
           </select></label>
+          <label>赛事微信群昵称（选填）<input name="groupNickname" maxlength="36" autocomplete="off" placeholder="你在王者宗师杯群里用的名字"></label>
+          <label><span><input name="shareGroupNickname" type="checkbox"> 入队后，允许本队队友查看我的群昵称</span><small>未勾选时只存在私人报名资料里。也可以在一对一留言中自己发给对方。</small></label>
           <label>你的比赛昵称<input name="name" required maxlength="36" autocomplete="off"></label>
           <label>年龄（周岁）<input name="age" type="number" required min="1" max="120" step="1" inputmode="numeric"></label>
         </div>
@@ -98,6 +100,7 @@
           <button id="edit-entry" class="entry-secondary" type="button" hidden>修改选手资料</button>
           <button id="new-entry" class="entry-secondary" type="button">为另一位选手开始报名</button></div>
         <div id="team-result" class="entry-note"></div>
+        <section id="team-contacts" hidden><h3>在赛事群找队友</h3><ul class="roster-list"></ul><p class="entry-note">只显示主动向本队公开群昵称的成员。</p></section>
         <p><a id="invite-jump" href="#team-invitations" hidden>查看组队邀请与留言</a></p>
       </div>
       <div id="clipboard-box" hidden><label>长按选择并复制<textarea id="clipboard-text" readonly></textarea></label></div>
@@ -135,6 +138,7 @@
         </div>
         <ol id="invite-chat-log" class="invite-chat-log" aria-label="两方组队留言"></ol>
         <form id="invite-chat-form">
+          <button class="entry-secondary" id="insert-group-nickname" type="button" hidden>将我的群昵称填入留言</button>
           <label>留言<textarea name="message" rows="2" maxlength="400" required></textarea></label>
           <button class="entry-primary" type="submit">发送留言</button>
         </form>
@@ -176,9 +180,9 @@
       <p class="entry-note"><a href="https://space.bilibili.com/486709734" rel="external noreferrer">宗师杯 B 站 · 查看官方报名通知</a></p>
     </section>
     <section aria-labelledby="account-title" class="entry-card">
-      <h2 id="account-title">已报名选手</h2>
-      <p>用私人回执打开名下报名，查看队伍、申请或收到的组队邀请。旧回执也可以查询并补齐资料。</p>
-      <form id="lookup-form" hidden><label>私人报名回执或待核对的查询码<input name="key" required minlength="48" maxlength="48" pattern="[a-fA-F0-9]{48}" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="entry-secondary" type="submit">打开我的报名</button></form>
+      <h2 id="account-title">选手登录</h2>
+      <p>换手机也能登录。粘贴报名成功时保存的私人回执，就能查看队伍、处理邀请和留言。首次参赛请先报名。</p>
+      <form id="lookup-form" hidden><label>私人报名回执或待核对的查询码<input name="key" type="password" required minlength="48" maxlength="48" pattern="[a-fA-F0-9]{48}" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="entry-primary" type="submit">凭回执登录</button></form>
       <p id="lookup-result" role="status" aria-live="polite"></p>
       <div class="entry-actions">
         <a data-official="enroll" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#enroll">撤回报名</a>

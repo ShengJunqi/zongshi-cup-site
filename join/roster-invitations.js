@@ -11,6 +11,7 @@ const chatStatus = byId("invite-chat-status");
 const messages = byId("invite-chat-log");
 const inviteStatus = { pending:"等待选手答复", accepted:"已入队", declined:"已谢绝", closed:"已关闭" };
 let key = "";
+let groupNickname = "";
 let active;
 let panel;
 let revision = 0;
@@ -112,7 +113,9 @@ async function refresh(receipt) {
   renderInvites();
 }
 
-export function useInvitationReceipt(receipt) {
+export function useInvitationReceipt(receipt, nickname = "") {
+  groupNickname = nickname;
+  byId("insert-group-nickname").hidden = !groupNickname;
   if (key !== receipt) {
     revision += 1;
     key = receipt;
@@ -199,6 +202,19 @@ byId("refresh-invites").addEventListener("click",event => run(async receipt => {
 },event.currentTarget));
 byId("load-recruitable").addEventListener("click",event => run(showDirectory,event.currentTarget));
 byId("invite-chat-refresh").addEventListener("click",event => run(refreshChat,event.currentTarget,chatStatus));
+byId("insert-group-nickname").addEventListener("click", () => {
+  if (!key || !active || !groupNickname || chatForm.hidden) return;
+  const input = chatForm.elements.message;
+  const line = "我在王者宗师杯群里的昵称是「" + groupNickname + "」。";
+  if (!input.value.includes(line)) {
+    const draft = [input.value.trim(), line].filter(Boolean).join("\n");
+    if (draft.length > input.maxLength) { chatStatus.textContent = "请先缩短留言，再加入群昵称。"; return; }
+    input.value = draft;
+    chatForm.dataset.messageId = "";
+  }
+  chatStatus.textContent = "群昵称已填入。点「发送留言」后对方才会收到。";
+  input.focus();
+});
 chatForm.addEventListener("submit",event => {
   event.preventDefault();
   const input=chatForm.elements.message;
