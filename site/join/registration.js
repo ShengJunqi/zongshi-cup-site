@@ -1,5 +1,5 @@
 import { teamApi, teamIdPattern, playerLanes, universityYears, seatLabel } from "./registration-api.js?v=3";
-import { connectInvitations, useInvitationReceipt } from "./roster-invitations.js?v=1";
+import { connectInvitations, useInvitationReceipt } from "./roster-invitations.js?v=2";
 
 const byId = id => document.getElementById(id);
 const form = byId("entry-form");
@@ -98,6 +98,7 @@ function syncForm() {
   byId("member-fields").hidden = byId("member-fields").disabled = !member;
   fields.teamName.required = captain;
   fields.joinCode.required = member;
+  fields.shareGroupNickname.disabled = !fields.groupNickname.value.trim();
   const highSchool = fields.year.value === "高三";
   const canAskCredits = universityYears.includes(fields.year.value) || (highSchool && fields.natGroup.value === "yes");
   byId("nat-options").hidden = byId("nat-options").disabled = !highSchool && !canAskCredits;
@@ -112,6 +113,8 @@ function readDraft() {
   for (const key of profileFields) {
     if (!e[key].disabled) profile[key] = key === "age" ? (e.age.value ? Number(e.age.value) : null) : e[key].value.trim();
   }
+  const nickname = e.groupNickname.value.trim();
+  profile.groupContact = { nickname, shareWithTeam: Boolean(nickname) && e.shareGroupNickname.checked };
   const data = { route: e.route.value, name: e.name.value.trim(), contact: e.contact.value.trim(), profile };
   if (!editing && data.route === "captain") {
     data.teamName = e.teamName.value.trim();
@@ -131,6 +134,8 @@ function fillForm(data) {
     if (typeof data[field] === "string") form.elements[field].value = data[field];
   }
   for (const field of profileFields) form.elements[field].value = data.profile?.[field] ?? "";
+  form.elements.groupNickname.value = data.profile?.groupContact?.nickname || "";
+  form.elements.shareGroupNickname.checked = data.profile?.groupContact?.shareWithTeam === true;
   if (data.recruitment) setRecruitment(byId("first-roster"), data.recruitment);
   syncForm();
 }
@@ -248,7 +253,11 @@ function showState(state, key) {
   }
   syncApplication();
   byId("invite-jump").hidden = false;
-  useInvitationReceipt(key);
+  const contacts = byId("team-contacts");
+  contacts.hidden = !state.teamId;
+  contacts.querySelector("ul").replaceChildren(...(state.teamContacts || []).map(person =>
+    element("li", person.name + " · 群昵称 " + person.nickname)));
+  useInvitationReceipt(key, state.profile?.groupContact?.nickname || "");
 }
 
 connectInvitations(showState);
@@ -285,7 +294,7 @@ function formatDraft(data) {
   const p = data.profile;
   const details = [
     ["学校", p.school], ["年级", p.year], ["年龄（周岁）", p.age],
-    ["比赛昵称", data.name], ["报名方式", routeNames[data.route]],
+    ["比赛昵称", data.name], ["赛事微信群昵称（自填）", p.groupContact?.nickname], ["报名方式", routeNames[data.route]],
     ["国服区服", p.region], ["游戏 ID", p.gameId], ["段位", p.rank], ["分数或星数", p.score],
     ["主打分路", p.primary], ["次打分路", p.secondary], ["联系方式", data.contact],
     ["队名", data.teamName], ["入队码", data.joinCode], ["参赛身份", data.seat && seatLabel[data.seat]],
@@ -324,6 +333,7 @@ lookup.hidden = false;
 showForm();
 
 form.addEventListener("change", syncForm);
+form.elements.groupNickname.addEventListener("input", syncForm);
 form.addEventListener("submit", event => {
   event.preventDefault();
   if (busy) return;
@@ -381,6 +391,8 @@ byId("new-entry").addEventListener("click", () => {
   current = null;
   useInvitationReceipt("");
   byId("invite-jump").hidden = true;
+  byId("team-contacts").hidden = true;
+  byId("team-contacts").querySelector("ul").replaceChildren();
   confirmed = editing = false;
   keep(pendingName, null);
   remember();
