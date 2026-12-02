@@ -57,3 +57,5 @@
 .invite-chat-log li.mine {justify-self:end;background:#193339}
 .invite-chat-log b {display:block;color:#aed8cf;font-size:.82rem}
 .invite-chat-log span {white-space:pre-wrap}
+
+.account-card{border-color:#b8a572}.remember-choice{display:flex;align-items:center;gap:.6rem;margin-top:1rem}.remember-choice input{width:auto;min-height:1.1rem}#account,#recovery,#my-team{scroll-margin-top:5rem}#recovery li{margin-bottom:.6rem}

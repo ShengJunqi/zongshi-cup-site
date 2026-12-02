@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="./entry.css">
   <link rel="stylesheet" href="../assets/site-brand.css">
-  <script type="module" src="./registration.js?v=4"></script>
+  <script type="module" src="./registration.js?v=5"></script>
   <script src="./wechat-group.js" defer></script>
 </head>
 <body>
@@ -26,8 +26,22 @@
   <main class="entry-wrap">
     <header class="hero"><h1>宗师杯报名网站</h1>
       <p class="lead">《王者荣耀》国服 5v5。个人可以报名找队，整队可以由队长建队，再邀请队员加入。</p>
-      <div class="entry-shortcuts"><a href="../market.html">去选手市场找队</a><a href="#account-title">选手登录 · 查看邀请</a><a href="#wechat-group">赛事微信群</a></div>
+      <div class="entry-shortcuts"><a href="../market.html">去选手市场找队</a><a href="#account" class="entry-primary">我的报名 / 队长管理</a><a href="#wechat-group">赛事微信群</a></div>
     </header>
+
+    <section id="account" aria-labelledby="account-title" class="entry-card account-card">
+      <h2 id="account-title">已经报过名？从这里回来</h2>
+      <p>队长和队员都用自己的私人回执登录。关闭网页不会退出队伍，也不用重新报名。</p>
+      <div id="account-current" hidden><p id="account-summary"></p><div class="entry-actions">
+        <a class="entry-primary" href="#enroll">我的报名</a><a class="entry-primary" id="captain-dashboard-link" href="#my-team" hidden>队长管理 · 招人 / 审批</a>
+        <a class="entry-secondary" href="#team-invitations">邀请与留言</a><button class="entry-secondary" id="refresh-account" type="button">刷新队伍状态</button>
+        <button class="entry-secondary" id="logout-entry" type="button">退出登录</button></div></div>
+      <form id="lookup-form" hidden><label>私人报名回执<input name="key" type="password" required minlength="48" maxlength="48" pattern="[a-fA-F0-9]{48}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="粘贴报名时保存的48位私人回执"></label><button class="entry-primary" type="submit">登录我的报名 / 队伍</button></form>
+      <label class="remember-choice"><input id="remember-device" type="checkbox"> 在这台私人设备上记住我 30 天</label>
+      <p class="entry-note" id="remember-status">公共电脑不要勾选。换设备时仍需回执；请另外下载一份保存。</p>
+      <p id="lookup-result" role="status" aria-live="polite"></p>
+      <div class="entry-actions"><a href="#recovery">忘记保存回执？找回登录</a><a href="#enroll">第一次来，填写报名</a></div>
+    </section>
     <section aria-labelledby="enroll-title" id="enroll" class="entry-card">
       <h2 id="enroll-title">个人与队伍报名</h2>
       <p id="market-intent" class="entry-tip" hidden></p>
@@ -97,6 +111,7 @@
       <p id="entry-result" role="status" aria-live="polite"></p>
       <div id="receipt-panel" hidden><label><span id="receipt-label">私人查询码</span><input id="receipt" readonly autocomplete="off"></label>
         <div class="entry-actions"><button id="copy-key" class="entry-secondary" type="button">复制查询码</button>
+          <button id="download-receipt" class="entry-secondary" type="button">下载私人回执</button>
           <button id="edit-entry" class="entry-secondary" type="button" hidden>修改选手资料</button>
           <button id="new-entry" class="entry-secondary" type="button">为另一位选手开始报名</button></div>
         <div id="team-result" class="entry-note"></div>
@@ -106,7 +121,10 @@
       <div id="clipboard-box" hidden><label>长按选择并复制<textarea id="clipboard-text" readonly></textarea></label></div>
     </section>
     <section aria-labelledby="my-team-title" id="my-team" class="entry-card" hidden>
-      <h2 id="my-team-title">我的队伍</h2>
+      <h2 id="my-team-title">队长管理 · 我的队伍</h2><p>查看已加入队员、处理入队申请，或到下方邀请个人参赛者。需要招人时，展开“编辑预填名单和招募要求”并打开公开招募。</p>
+      <div class="entry-actions"><a href="#team-invitations">邀请个人参赛者</a><a href="../market.html">查看选手市场</a>
+      <a id="availability" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#availability" target="_blank" rel="noopener noreferrer">队长填写时段</a></div>
+      <p class="entry-note">填写时段在赛事后台打开，请使用同一份私人回执登录。</p>
       <div id="team-members" aria-live="polite"></div>
       <details id="team-roster-settings"><summary>编辑预填名单和招募要求</summary>
         <form id="recruit-form"><div id="manage-roster"></div><button class="entry-primary">保存队伍设置</button></form>
@@ -179,16 +197,17 @@
       <a id="open-draft" class="entry-secondary" href="./prepare.html">准备资料与可打时段</a>
       <p class="entry-note"><a href="https://space.bilibili.com/486709734" rel="external noreferrer">宗师杯 B 站 · 查看官方报名通知</a></p>
     </section>
-    <section aria-labelledby="account-title" class="entry-card">
-      <h2 id="account-title">选手登录</h2>
-      <p>换手机也能登录。粘贴报名成功时保存的私人回执，就能查看队伍、处理邀请和留言。首次参赛请先报名。</p>
-      <form id="lookup-form" hidden><label>私人报名回执或待核对的查询码<input name="key" type="password" required minlength="48" maxlength="48" pattern="[a-fA-F0-9]{48}" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="entry-primary" type="submit">凭回执登录</button></form>
-      <p id="lookup-result" role="status" aria-live="polite"></p>
-      <div class="entry-actions">
-        <a data-official="enroll" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#enroll">撤回报名</a>
-        <a id="availability" data-official="availability" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#availability">队长填写时段</a>
-        <a id="survey" data-official="survey" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#survey">自愿参赛调研</a>
-      </div>
+
+
+    <section id="recovery" class="entry-card" aria-labelledby="recovery-title">
+      <h2 id="recovery-title">忘了回执，也能找回原报名</h2>
+      <p><strong>先不要重复报名。</strong>原队伍、队员和申请都还在，丢失的是登录凭据。</p>
+      <ol><li>如果当时报名的标签页还开着，先返回该页面，复制或下载私人回执。</li>
+      <li>找不到时，用报名登记的微信或站内账号私信主办方，说明比赛昵称和队名。可在赛事群找到主办方，或通过下方官方 B 站账号联系。</li>
+      <li>赛务核验后补发新回执。回到本页登录即可恢复原报名，旧回执将失效。</li></ol>
+      <div class="entry-actions"><a class="entry-secondary" href="#wechat-group">进入赛事群</a><a class="entry-secondary" href="https://space.bilibili.com/486709734" target="_blank" rel="noopener noreferrer">官方 B 站账号</a><a href="#account">已有新回执，返回登录</a></div>
+      <p class="entry-note">私人回执相当于登录钥匙，不要发到群里。队友入队只需要队长提供的入队码。</p>
+      <details><summary>其他报名操作</summary><p>以下操作在赛事后台打开，请使用同一份私人回执登录。</p><div class="entry-actions"><a data-official="enroll" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#enroll">撤回报名</a><a id="survey" data-official="survey" href="https://zongshi-cup-entry.soundhorse9.chatgpt.site/#survey">自愿参赛调研</a></div></details>
     </section>
     <footer><a href="../">赛事首页</a> · <a id="format" href="../season-2/#groups">本届赛制</a> · <a id="calendar" href="../season-2/#calendar">比赛日历</a></footer>
   </main>
