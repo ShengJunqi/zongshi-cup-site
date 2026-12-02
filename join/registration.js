@@ -1,3 +1,4 @@
+import { createReceiptSession } from "./receipt-session.js?v=1";
 import { teamApi, teamIdPattern, playerLanes, universityYears, seatLabel } from "./registration-api.js?v=3";
 import { connectInvitations, useInvitationReceipt } from "./roster-invitations.js?v=2";
 
@@ -7,7 +8,11 @@ const lookup = byId("lookup-form");
 const recruitment = byId("recruit-form");
 const status = byId("entry-result");
 const receiptPattern = /^[a-f0-9]{48}$/;
-const storageName = "zongshi-cup-site:s2:private-entry";
+let tabStore, deviceStore;
+try { tabStore = window.sessionStorage; } catch {}
+try { deviceStore = window.localStorage; } catch {}
+const receiptSession = createReceiptSession(tabStore, deviceStore);
+const rememberDevice = byId("remember-device");
 const pendingName = "zongshi-cup-site:s2:pending-details";
 const transferName = "zongshi-cup-site:s2:draft-transfer";
 const routeNames = { solo: "个人找队", captain: "队长建队", member: "凭码入队" };
@@ -37,7 +42,10 @@ function keep(key, data) {
 }
 
 function remember() {
-  keep(storageName, receipt ? { key: receipt, confirmed } : null);
+  const persisted = receiptSession.save(receipt, confirmed, rememberDevice.checked);
+  byId("remember-status").textContent = receipt && rememberDevice.checked
+    ? persisted ? "已在此设备保存登录凭据。请再下载私人回执，以便换设备或清理浏览器后找回。" : "浏览器未允许保存，请下载私人回执。关页后需重新粘贴登录。"
+    : "公共电脑不要勾选。换设备时仍需回执；请另外下载一份保存。";
 }
 
 function rosterTemplate(root) {
@@ -217,6 +225,11 @@ function showState(state, key) {
   confirmed = true;
   current = state;
   editing = false;
+  byId("account-current").hidden = false;
+  byId("lookup-form").hidden = true;
+  byId("account-summary").textContent = [state.name, state.team || "暂未加入队伍", state.captain ? "队长" : "选手"].join(" · ");
+  byId("captain-dashboard-link").hidden = !state.captain;
+  byId("enroll-title").textContent = "我的报名";
   keep(pendingName, null);
   remember();
   showForm();
@@ -313,7 +326,8 @@ for (const select of form.querySelectorAll("[data-lanes]")) {
 }
 rosterTemplate(byId("first-roster"));
 rosterTemplate(byId("manage-roster"));
-const stored = saved(storageName);
+const stored = receiptSession.load();
+rememberDevice.checked = stored?.remembered === true;
 if (stored && receiptPattern.test(stored.key)) {
   receipt = stored.key;
   confirmed = stored.confirmed === true;
@@ -386,8 +400,13 @@ byId("cancel-edit").addEventListener("click", () => {
 });
 
 byId("new-entry").addEventListener("click", () => {
-  if (busy || !confirm("请先保存当前回执。要清空并开始另一份报名吗？")) return;
+  if (busy || !confirm("请先下载当前私人回执。此操作只退出当前登录，原报名和队伍保留。继续为另一位选手报名吗？")) return;
   receipt = "";
+  receiptSession.clear();
+  rememberDevice.checked = false;
+  byId("account-current").hidden = true;
+  byId("lookup-form").hidden = false;
+  byId("enroll-title").textContent = "个人与队伍报名";
   current = null;
   useInvitationReceipt("");
   byId("invite-jump").hidden = true;
@@ -471,3 +490,26 @@ if (requestedTeam) {
     syncApplication();
   }).catch(() => { note.textContent = "暂时连不上选手市场，可以先填写或保存报名资料。"; });
 }
+
+rememberDevice.addEventListener("change", remember);
+byId("refresh-account").addEventListener("click", event => {
+  if(receipt) action(event.currentTarget, byId("lookup-result"), async()=>{
+    showState(await teamApi("state",receipt,{}),receipt);
+    byId("lookup-result").textContent="队伍状态、申请和邀请已刷新。";
+  });
+});
+byId("logout-entry").addEventListener("click",()=>{
+  if(busy || !confirm("退出登录不会退队或撤回报名。请先保存私人回执，下次仍可登录。现在退出吗？"))return;
+  receiptSession.clear();keep(pendingName,null);keep(transferName,null);
+  location.replace(location.pathname+"#account");location.reload();
+});
+byId("download-receipt").addEventListener("click",()=>{
+  if(!receipt)return;
+  const content=["宗师杯 S2 · 私人报名回执（请勿公开）",current?.name||"",current?.team||"",receipt,
+    "登录：https://shengjunqi.github.io/zongshi-cup-site/join/#account",
+    "此回执可管理你的报名和队伍。不要发群或交给队友，邀请队友请使用入队码。",
+    "补发回执后旧回执将失效。"].join("\n");
+  const url=URL.createObjectURL(new Blob([content],{type:"text/plain;charset=utf-8"}));
+  const link=document.createElement("a");link.href=url;link.download="宗师杯S2-私人回执-请勿公开.txt";link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
