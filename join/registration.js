@@ -1,6 +1,6 @@
 import { createReceiptSession } from "./receipt-session.js?v=1";
 import { teamApi, teamIdPattern, playerLanes, universityYears, seatLabel } from "./registration-api.js?v=3";
-import { connectInvitations, useInvitationReceipt } from "./roster-invitations.js?v=2";
+import { connectInvitations, useInvitationReceipt } from "./roster-invitations.js?v=3";
 
 const byId = id => document.getElementById(id);
 const form = byId("entry-form");
@@ -17,7 +17,7 @@ const pendingName = "zongshi-cup-site:s2:pending-details";
 const transferName = "zongshi-cup-site:s2:draft-transfer";
 const routeNames = { solo: "个人找队", captain: "队长建队", member: "凭码入队" };
 const requestStatus = { pending: "等待队长处理", accepted: "已通过", declined: "队长未通过", closed: "申请已关闭" };
-const profileFields = ["school","year","age","region","gameId","rank","score","primary","secondary","natGroup","natCredits"];
+const profileFields = ["school","year","age","region","gameId","rank","score","primary","secondary","heroes","heroPower","notes","natGroup","natCredits"];
 const params = new URLSearchParams(location.search);
 const match = params.get("team") || "";
 const requestedTeam = teamIdPattern.test(match) ? match : "";
@@ -171,7 +171,7 @@ function element(tag, text, css) {
 
 function memberInfo(player) {
   const positions = [player.primary, player.secondary].filter(Boolean).join("／");
-  return [player.name, player.isCaptain ? "队长" : seatLabel[player.seat], positions, player.rank, player.score].filter(Boolean).join(" · ");
+  return [player.name, player.isCaptain ? "队长" : seatLabel[player.seat], positions, player.rank, player.score, player.heroes && "擅长："+player.heroes, player.heroPower && "战力（自报）："+player.heroPower, player.notes && "补充："+player.notes].filter(Boolean).join(" · ");
 }
 
 function currentRoster(roster) {
@@ -310,6 +310,7 @@ function formatDraft(data) {
     ["比赛昵称", data.name], ["赛事微信群昵称（自填）", p.groupContact?.nickname], ["报名方式", routeNames[data.route]],
     ["国服区服", p.region], ["游戏 ID", p.gameId], ["段位", p.rank], ["分数或星数", p.score],
     ["主打分路", p.primary], ["次打分路", p.secondary], ["联系方式", data.contact],
+    ["擅长英雄", p.heroes], ["英雄战力（自报）", p.heroPower], ["额外补充", p.notes],
     ["队名", data.teamName], ["入队码", data.joinCode], ["参赛身份", data.seat && seatLabel[data.seat]],
     ["已知首发", data.recruitment?.starters.filter(Boolean).join("、")],
     ["替补", data.recruitment?.reserves.join("、")],

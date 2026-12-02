@@ -141,6 +141,9 @@ async function showDirectory(receipt) {
   for (const player of players) {
     const row=tag("div","","application-row");
     row.append(tag("p",[player.name,[player.primary,player.secondary].filter(Boolean).join("／"),player.rank,player.score,player.region].filter(Boolean).join(" · ")));
+    if(player.heroes) row.append(tag("p","擅长："+player.heroes,"entry-note"));
+    if(player.heroPower) row.append(tag("p","战力（自报）："+player.heroPower,"entry-note"));
+    if(player.notes) row.append(tag("p","补充："+player.notes,"entry-note"));
     if (player.status) {
       row.append(tag("p",inviteStatus[player.status],"entry-note"));
     } else {

@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="./entry.css">
   <link rel="stylesheet" href="../assets/site-brand.css">
-  <script type="module" src="./registration.js?v=5"></script>
+  <script type="module" src="./registration.js?v=6"></script>
   <script src="./wechat-group.js" defer></script>
 </head>
 <body>
@@ -85,6 +85,10 @@
             <label>主打分路<select name="primary" data-lanes required><option value="">请选择</option></select></label>
             <label>次打分路<select name="secondary" data-lanes><option value="">选填</option></select></label>
           </div>
+          <label>擅长英雄（选填）<input name="heroes" maxlength="120" placeholder="如：不知火舞、王昭君、海月" autocomplete="off"></label>
+          <label>对应英雄战力（选填，自报）<textarea name="heroPower" maxlength="180" rows="2" placeholder="如：不知火舞 8000，王昭君 6500；也可说明历史最高战力"></textarea></label>
+          <label>额外补充（选填）<textarea name="notes" maxlength="400" rows="3" placeholder="如：能否补位、麦克风情况、组队偏好、可打时间等"></textarea></label>
+          <p class="entry-note">英雄、战力和补充内容供赛务与相关队长了解。申请入队后会提供给该队队长；开启接受组队邀请后，其他队长也能查看。请勿填写密码或其他私人信息。</p>
           <label>一种联系方式<input name="contact" required maxlength="96" placeholder="微信号或可收私信的站内账号" autocomplete="off"></label>
         </fieldset>
         <fieldset class="entry-group" id="nat-options" hidden disabled>
