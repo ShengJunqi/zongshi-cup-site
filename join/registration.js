@@ -1,4 +1,5 @@
 import { createReceiptSession } from "./receipt-session.js?v=1";
+import { parseReceipt } from "./receipt-input.js?v=1";
 import { teamApi, teamIdPattern, playerLanes, universityYears, seatLabel } from "./registration-api.js?v=3";
 import { connectInvitations, useInvitationReceipt } from "./roster-invitations.js?v=3";
 
@@ -375,15 +376,30 @@ form.addEventListener("submit", event => {
 
 lookup.addEventListener("submit", event => {
   event.preventDefault();
-  const key = lookup.elements.key.value.trim().toLowerCase();
-  if (!receiptPattern.test(key)) return;
-  if (receipt && receipt !== key && !confirm("请先保存当前回执。要打开另一条报名吗？")) return;
   const result = byId("lookup-result");
+  let key;
+  try { key = parseReceipt(lookup.elements.key.value); }
+  catch (error) { result.textContent = error.message; return; }
+  lookup.elements.key.value = key;
+  if (receipt && receipt !== key && !confirm("请先保存当前回执。要打开另一条报名吗？")) return;
   action(event.submitter, result, async () => {
     showState(await teamApi("state", key, {}), key);
     result.textContent = "已打开你的报名。";
     byId("enroll").scrollIntoView({ block: "start" });
   });
+});
+
+lookup.elements.key.addEventListener("paste", event => {
+  const copied = event.clipboardData?.getData("text");
+  if (!copied) return;
+  try {
+    const key = parseReceipt(copied);
+    event.preventDefault();
+    lookup.elements.key.value = key;
+    byId("lookup-result").textContent = "已识别私人回执，请点击登录。";
+  } catch (error) {
+    byId("lookup-result").textContent = error.message;
+  }
 });
 
 byId("edit-entry").addEventListener("click", () => {
@@ -478,7 +494,15 @@ byId("apply-selected").addEventListener("click", event => {
   });
 });
 
-if (confirmed && receipt) action(null, status, async () => { showState(await teamApi("state", receipt, {}), receipt); });
+if (confirmed && receipt) action(null, byId("lookup-result"), async () => {
+  try {
+    showState(await teamApi("state", receipt, {}), receipt);
+    byId("lookup-result").textContent = "已恢复你的报名登录。";
+  } catch (error) {
+    lookup.hidden = false;
+    throw Error(error.message + " 可在上方重新粘贴私人回执；回执丢失或失效时请找回登录，无需重新报名。");
+  }
+});
 else if (receipt) status.textContent = "已保留上一次的查询码和草稿。重试将沿用同一个查询码。";
 
 if (requestedTeam) {

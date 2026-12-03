@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="./entry.css">
   <link rel="stylesheet" href="../assets/site-brand.css">
-  <script type="module" src="./registration.js?v=6"></script>
+  <script type="module" src="./registration.js?v=7"></script>
   <script src="./wechat-group.js" defer></script>
 </head>
 <body>
@@ -36,7 +36,7 @@
         <a class="entry-primary" href="#enroll">我的报名</a><a class="entry-primary" id="captain-dashboard-link" href="#my-team" hidden>队长管理 · 招人 / 审批</a>
         <a class="entry-secondary" href="#team-invitations">邀请与留言</a><button class="entry-secondary" id="refresh-account" type="button">刷新队伍状态</button>
         <button class="entry-secondary" id="logout-entry" type="button">退出登录</button></div></div>
-      <form id="lookup-form" hidden><label>私人报名回执<input name="key" type="password" required minlength="48" maxlength="48" pattern="[a-fA-F0-9]{48}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="粘贴报名时保存的48位私人回执"></label><button class="entry-primary" type="submit">登录我的报名 / 队伍</button></form>
+      <form id="lookup-form" hidden novalidate><label>私人报名回执<input name="key" type="password" maxlength="4096" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="粘贴48位私人回执，或复制回执文件全文" aria-describedby="lookup-result"></label><button class="entry-primary" type="submit">登录我的报名 / 队伍</button></form>
       <label class="remember-choice"><input id="remember-device" type="checkbox"> 在这台私人设备上记住我 30 天</label>
       <p class="entry-note" id="remember-status">公共电脑不要勾选。换设备时仍需回执；请另外下载一份保存。</p>
       <p id="lookup-result" role="status" aria-live="polite"></p>
