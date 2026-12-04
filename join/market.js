@@ -1,4 +1,4 @@
-import { playerLanes, seatLabel, teamApi, teamIdPattern } from "./registration-api.js?v=2";
+import { playerLanes, seatLabel, teamApi, teamIdPattern } from "./registration-api.js?v=20261204";
 
 const feedback = document.getElementById("market-status");
 const list = document.getElementById("market-teams");
