@@ -61,7 +61,7 @@ def homepage():
 <section class="arena" aria-labelledby="season-heading"><div class="arena-copy">
 <p class="kicker">王者荣耀国服 <span></span> 学生赛事</p>
 <h1 id="season-heading">宗师杯 <em>S2</em><small>冬季赛</small></h1>
-<p class="intro">国际高中生、大学生、留学生及交换生同场竞技。个人和队伍均可报名。</p>
+<p class="intro">国际高中生、大学生、留学生及交换生同场竞技。个人和队伍都可以报名。</p>
 <div class="actions"><a class="button gold" href="join/">个人与队伍报名</a>
 <a class="button outline" href="season-2/">参赛规则</a>
 <a class="button outline" href="join/#wechat-group">赛事微信群</a></div></div></section>
@@ -152,7 +152,7 @@ def standings():
 def market():
     return layout("选手市场", "宗师杯个人报名找队与比赛补强。", "market.html", '''
 <div class="shell inner"><h1>选手市场</h1>
-  <p class="intro">找一支招募你分路的队伍，填完个人报名后申请加入。队长通过后，用私人回执就能查到你的队伍。</p>
+  <p class="intro">找到缺你这个分路的队伍，就可以申请入队。也可以登录后开启“允许队长邀请我”。队长请先登录，再查看可邀请的选手。</p>
   <div class="actions"><a class="button gold" href="join/#enroll">个人报名找队</a>
   <a class="button outline" href="join/#account-title">队长管理名单和招募</a></div>
   <section class="market" aria-labelledby="market-title">
@@ -162,9 +162,9 @@ def market():
     <div id="market-teams" class="feature-row"></div>
     <noscript><p>启用 JavaScript 后可查看招募，或直接从报名入口提交个人资料。</p></noscript>
   </section>
-  <p class="archive-note">已经拿到队长的入队码？直接去报名页选「凭码入队」。已经个人报名的选手，先打开自己的私人回执，再输入入队码。</p>
+  <p class="archive-note">已经拿到队长的入队码？直接去报名页选「凭码入队」。已经个人报名的选手，先用自己的登录码登录，再输入入队码。</p>
   <p class="archive-note">季后赛补强另按<a class="textlink" href="season-2/#groups">赛事规则</a>执行。</p>
-  <script type="module" src="join/market.js?v=2"></script>
+  <script type="module" src="join/market.js?v=20261204"></script>
 </div>''')
 
 

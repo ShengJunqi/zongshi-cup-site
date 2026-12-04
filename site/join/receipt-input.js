@@ -6,8 +6,8 @@ export function parseReceipt(value) {
   const matches = [...text.matchAll(/(?:^|[^a-zA-Z0-9])([a-fA-F0-9]{48})(?![a-zA-Z0-9])/g)];
   const keys = [...new Set(matches.map(match => match[1].toLowerCase()))];
   if (keys.length === 1) return keys[0];
-  if (keys.length > 1) throw Error('粘贴内容中有多份回执，请只保留你自己的那一份。');
-  if (/^[a-f0-9]{24}$/.test(compact)) throw Error('这是队员入队码，不能登录队长账号。请使用自己的48位私人报名回执；丢失后联系赛务补发。');
-  if (/^[a-f0-9]{64}$/.test(compact)) throw Error('这不是可登录的私人回执。请使用报名时保存的48位回执，或联系赛务补发。');
-  throw Error('未找到完整的48位私人回执。可以粘贴回执文件全文；如果没保存，请点下方“找回登录”，不要重复报名。');
+  if (keys.length > 1) throw Error('粘贴了多个登录码，请只保留你自己的那个。');
+  if (/^[a-f0-9]{24}$/.test(compact)) throw Error('这是入队码，不能用来登录。请填写自己的 48 位登录码；找不到就点“忘了登录码？”。');
+  if (/^[a-f0-9]{64}$/.test(compact)) throw Error('这个码不能用来登录。请填写报名时保存的 48 位登录码，或联系工作人员补发。');
+  throw Error('登录码不完整，应为 48 位。可以直接粘贴下载文件里的全部内容；没保存就点“忘了登录码？”，先不要重新报名。');
 }

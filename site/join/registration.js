@@ -1,7 +1,7 @@
 import { createReceiptSession } from "./receipt-session.js?v=1";
-import { parseReceipt } from "./receipt-input.js?v=1";
-import { teamApi, teamIdPattern, playerLanes, universityYears, seatLabel } from "./registration-api.js?v=3";
-import { connectInvitations, useInvitationReceipt } from "./roster-invitations.js?v=3";
+import { parseReceipt } from "./receipt-input.js?v=20261204";
+import { teamApi, teamIdPattern, playerLanes, universityYears, seatLabel } from "./registration-api.js?v=20261204";
+import { connectInvitations, useInvitationReceipt } from "./roster-invitations.js?v=20261204";
 
 const byId = id => document.getElementById(id);
 const form = byId("entry-form");
@@ -17,7 +17,7 @@ const rememberDevice = byId("remember-device");
 const pendingName = "zongshi-cup-site:s2:pending-details";
 const transferName = "zongshi-cup-site:s2:draft-transfer";
 const routeNames = { solo: "个人找队", captain: "队长建队", member: "凭码入队" };
-const requestStatus = { pending: "等待队长处理", accepted: "已通过", declined: "队长未通过", closed: "申请已关闭" };
+const requestStatus = { pending: "等待队长处理", accepted: "已通过", declined: "申请未通过", closed: "申请已关闭" };
 const profileFields = ["school","year","age","region","gameId","rank","score","primary","secondary","heroes","heroPower","notes","natGroup","natCredits"];
 const params = new URLSearchParams(location.search);
 const match = params.get("team") || "";
@@ -45,8 +45,8 @@ function keep(key, data) {
 function remember() {
   const persisted = receiptSession.save(receipt, confirmed, rememberDevice.checked);
   byId("remember-status").textContent = receipt && rememberDevice.checked
-    ? persisted ? "已在此设备保存登录凭据。请再下载私人回执，以便换设备或清理浏览器后找回。" : "浏览器未允许保存，请下载私人回执。关页后需重新粘贴登录。"
-    : "公共电脑不要勾选。换设备时仍需回执；请另外下载一份保存。";
+    ? persisted ? "已设置在这台设备上保持登录 30 天。也请下载登录码，换设备或清理浏览器后还用得上。" : "浏览器没有保存登录状态。请下载登录码，关闭页面后需要重新输入。"
+    : "公共电脑不要勾选。换设备仍需要登录码，请另外下载保存。";
 }
 
 function rosterTemplate(root) {
@@ -113,7 +113,7 @@ function syncForm() {
   byId("nat-options").hidden = byId("nat-options").disabled = !highSchool && !canAskCredits;
   byId("nat-group").hidden = fields.natGroup.disabled = !highSchool;
   byId("nat-credit").hidden = fields.natCredits.disabled = !canAskCredits;
-  fields.secondary.setCustomValidity(fields.secondary.value && fields.secondary.value === fields.primary.value ? "次打分路应与主打分路不同。" : "");
+  fields.secondary.setCustomValidity(fields.secondary.value && fields.secondary.value === fields.primary.value ? "第二个分路不能和主玩分路一样；没有可以不选。" : "");
 }
 
 function readDraft() {
@@ -153,13 +153,13 @@ function showForm() {
   byId("receipt-panel").hidden = !receipt;
   byId("receipt").value = receipt;
   lookup.elements.key.value = receipt;
-  byId("receipt-label").textContent = confirmed ? "私人报名回执" : "私人查询码（等候收件确认）";
-  byId("copy-key").textContent = confirmed ? "复制私人回执" : "复制查询码";
+  byId("receipt-label").textContent = confirmed ? "登录码" : "登录码（报名结果待确认）";
+  byId("copy-key").textContent = confirmed ? "复制登录码" : "复制登录码";
   byId("edit-entry").hidden = !current || editing;
   byId("cancel-edit").hidden = !editing;
   form.hidden = confirmed && !editing;
   for (const mode of form.querySelectorAll("[name=route]")) mode.disabled = editing;
-  byId("submit-entry").textContent = editing ? "保存个人资料" : "提交给赛务";
+  byId("submit-entry").textContent = editing ? "保存个人资料" : "提交报名";
   syncForm();
 }
 
@@ -180,14 +180,14 @@ function currentRoster(roster) {
   const { starters, reserves } = roster.settings;
   const startersJoined = roster.members.filter(member => member.seat === "starter").length;
   const status = startersJoined >= 5 ? "首发已齐" : "还缺 " + (5 - startersJoined) + " 个首发";
-  root.replaceChildren(element("p", "本人已加入的首发 " + startersJoined + " / 5 · " + status));
+  root.replaceChildren(element("p", "已正式入队的首发 " + startersJoined + " / 5 · " + status));
   const list = element("ul", "", "roster-list");
   for (const member of roster.members) list.append(element("li", memberInfo(member)));
   root.append(list);
   if (starters.some(Boolean) || reserves.length) {
     const names = [current.name, ...starters.map(name => name || "待补")].join("、");
-    root.append(element("p", "预填首发名单 · " + names, "entry-note"));
-    if (reserves.length) root.append(element("p", "预填替补 · " + reserves.join("、"), "entry-note"));
+    root.append(element("p", "计划首发名单（填昵称不代表已入队）· " + names, "entry-note"));
+    if (reserves.length) root.append(element("p", "计划替补名单 · " + reserves.join("、"), "entry-note"));
   }
   const settings = byId("team-roster-settings");
   settings.hidden = roster.locked;
@@ -200,12 +200,12 @@ function currentRoster(roster) {
   for (const player of roster.applicants) {
     const row = element("div", "", "application-row");
     const buttons = element("div", "", "entry-actions");
-    for (const [decision, label] of [["accept", "同意入队"], ["decline", "谢绝"]]) {
+    for (const [decision, label] of [["accept", "同意入队"], ["decline", "拒绝申请"]]) {
       const button = element("button", label, decision === "accept" ? "entry-primary" : "entry-secondary");
       button.type = "button";
       button.addEventListener("click", () => action(button, byId("roster-result"), async () => {
         showState(await teamApi("decision", receipt, { player: player.id, decision }), receipt);
-        byId("roster-result").textContent = decision === "accept" ? "已通过申请，队员名单已更新。" : "已处理申请。";
+        byId("roster-result").textContent = decision === "accept" ? "已通过申请，队员名单已更新。" : "已拒绝这条入队申请。";
       }));
       buttons.append(button);
     }
@@ -234,7 +234,7 @@ function showState(state, key) {
   keep(pendingName, null);
   remember();
   showForm();
-  status.textContent = state.profile ? "赛务已收到报名。请保存你的私人回执。" : "已找到旧报名。点「补齐选手资料」补填学校、游戏 ID 和分路。";
+  status.textContent = state.profile ? "报名已登记。请保存登录码，以后可以回来查看或修改。" : "已找到旧报名。点「补齐选手资料」补填学校、游戏 ID 和分路。";
   byId("edit-entry").textContent = state.profile ? "修改选手资料" : "补齐选手资料";
   const team = byId("team-result");
   team.replaceChildren(element("p", [state.name, state.team || routeNames[state.route], state.teamId && seatLabel[state.seat]].filter(Boolean).join(" · ")));
@@ -252,7 +252,7 @@ function showState(state, key) {
     });
     const options = element("div", "", "entry-actions");
     options.append(copy, share);
-    team.append(invite, options, element("p", "队友可用入队码或链接加入。私人报名回执留给自己。", "entry-note"));
+    team.append(invite, options, element("p", "队友可用入队码或链接加入。登录码留给自己。", "entry-note"));
   }
   byId("my-team").hidden = !state.captain;
   if (state.roster) currentRoster(state.roster);
@@ -280,7 +280,7 @@ async function action(button, feedback, task) {
   if (busy) return;
   busy = true;
   if (button) button.disabled = true;
-  feedback.textContent = "正在联系收件服务…";
+  feedback.textContent = "正在处理，请稍等…";
   try { await task(); }
   catch (error) { feedback.textContent = error.message; }
   finally {
@@ -310,7 +310,7 @@ function formatDraft(data) {
     ["学校", p.school], ["年级", p.year], ["年龄（周岁）", p.age],
     ["比赛昵称", data.name], ["赛事微信群昵称（自填）", p.groupContact?.nickname], ["报名方式", routeNames[data.route]],
     ["国服区服", p.region], ["游戏 ID", p.gameId], ["段位", p.rank], ["分数或星数", p.score],
-    ["主打分路", p.primary], ["次打分路", p.secondary], ["联系方式", data.contact],
+    ["主玩分路", p.primary], ["也能打的分路", p.secondary], ["联系方式", data.contact],
     ["擅长英雄", p.heroes], ["英雄战力（自报）", p.heroPower], ["额外补充", p.notes],
     ["队名", data.teamName], ["入队码", data.joinCode], ["参赛身份", data.seat && seatLabel[data.seat]],
     ["已知首发", data.recruitment?.starters.filter(Boolean).join("、")],
@@ -320,7 +320,7 @@ function formatDraft(data) {
     ["NAT 红包群意向", p.natGroup && (p.natGroup === "yes" ? "是" : "否")],
     ["校外转学分意向", ({ yes: "有", no: "没有", unsure: "不确定" })[p.natCredits]],
   ];
-  return ["宗师杯 S2 报名草稿（待赛务核对）", ...details.filter(([, value]) => value).map(([key, value]) => key + "：" + value)].join("\n");
+  return ["宗师杯 S2 报名草稿（仅保存草稿不算报名成功）", ...details.filter(([, value]) => value).map(([key, value]) => key + "：" + value)].join("\n");
 }
 
 for (const select of form.querySelectorAll("[data-lanes]")) {
@@ -342,7 +342,7 @@ if (fragment) {
   byId("join-existing").elements.joinCode.value = invite;
   history.replaceState(null, "", "#enroll");
   const note = byId("market-intent");
-  note.textContent = "已填好队长的入队码。填写自己的资料，或用已有回执加入。";
+  note.textContent = "已填入队长的入队码。第一次报名请填写资料；已报过名请先登录，再入队。";
   note.hidden = false;
 }
 lookup.hidden = false;
@@ -381,7 +381,7 @@ lookup.addEventListener("submit", event => {
   try { key = parseReceipt(lookup.elements.key.value); }
   catch (error) { result.textContent = error.message; return; }
   lookup.elements.key.value = key;
-  if (receipt && receipt !== key && !confirm("请先保存当前回执。要打开另一条报名吗？")) return;
+  if (receipt && receipt !== key && !confirm("请先保存当前登录码。要切换到另一位选手的报名吗？")) return;
   action(event.submitter, result, async () => {
     showState(await teamApi("state", key, {}), key);
     result.textContent = "已打开你的报名。";
@@ -396,7 +396,7 @@ lookup.elements.key.addEventListener("paste", event => {
     const key = parseReceipt(copied);
     event.preventDefault();
     lookup.elements.key.value = key;
-    byId("lookup-result").textContent = "已识别私人回执，请点击登录。";
+    byId("lookup-result").textContent = "登录码格式正确，请点“登录查看报名”。";
   } catch (error) {
     byId("lookup-result").textContent = error.message;
   }
@@ -417,7 +417,7 @@ byId("cancel-edit").addEventListener("click", () => {
 });
 
 byId("new-entry").addEventListener("click", () => {
-  if (busy || !confirm("请先下载当前私人回执。此操作只退出当前登录，原报名和队伍保留。继续为另一位选手报名吗？")) return;
+  if (busy || !confirm("请先下载当前登录码。此操作只退出当前登录，原报名和队伍保留。继续为另一位选手报名吗？")) return;
   receipt = "";
   receiptSession.clear();
   rememberDevice.checked = false;
@@ -490,24 +490,24 @@ byId("apply-selected").addEventListener("click", event => {
   const feedback = byId("join-result");
   action(event.currentTarget, feedback, async () => {
     showState(await teamApi("apply", receipt, { teamId: requestedTeam }), receipt);
-    feedback.textContent = "申请已发给队长，可凭回执查看处理进度。";
+    feedback.textContent = "入队申请已发出，等队长处理。以后可登录查看结果。";
   });
 });
 
 if (confirmed && receipt) action(null, byId("lookup-result"), async () => {
   try {
     showState(await teamApi("state", receipt, {}), receipt);
-    byId("lookup-result").textContent = "已恢复你的报名登录。";
+    byId("lookup-result").textContent = "已登录，下面可以查看或修改报名。";
   } catch (error) {
     lookup.hidden = false;
-    throw Error(error.message + " 可在上方重新粘贴私人回执；回执丢失或失效时请找回登录，无需重新报名。");
+    throw Error(error.message + " 请在上方用登录码重试；忘了或无法使用登录码时，点“忘了登录码？”联系工作人员。先不要重新报名。");
   }
 });
-else if (receipt) status.textContent = "已保留上一次的查询码和草稿。重试将沿用同一个查询码。";
+else if (receipt) status.textContent = "已保留上次的登录码和草稿。请先登录查看报名结果；再次提交会继续使用同一个码。";
 
 if (requestedTeam) {
   const note = byId("market-intent");
-  note.textContent = "先完成个人报名或打开已有回执，再提交入队申请。";
+  note.textContent = "先完成个人报名；已报过名就先登录，再向队长申请入队。";
   note.hidden = false;
   teamApi("market").then(data => {
     marketTeam = data.teams.find(team => team.id === requestedTeam);
@@ -524,17 +524,17 @@ byId("refresh-account").addEventListener("click", event => {
   });
 });
 byId("logout-entry").addEventListener("click",()=>{
-  if(busy || !confirm("退出登录不会退队或撤回报名。请先保存私人回执，下次仍可登录。现在退出吗？"))return;
+  if(busy || !confirm("退出登录不会退队或撤回报名。请先保存登录码，下次仍可登录。现在退出吗？"))return;
   receiptSession.clear();keep(pendingName,null);keep(transferName,null);
   location.replace(location.pathname+"#account");location.reload();
 });
 byId("download-receipt").addEventListener("click",()=>{
   if(!receipt)return;
-  const content=["宗师杯 S2 · 私人报名回执（请勿公开）",current?.name||"",current?.team||"",receipt,
+  const content=["宗师杯 S2 · 登录码（请勿公开）",current?.name||"",current?.team||"",receipt,
     "登录：https://shengjunqi.github.io/zongshi-cup-site/join/#account",
-    "此回执可管理你的报名和队伍。不要发群或交给队友，邀请队友请使用入队码。",
-    "补发回执后旧回执将失效。"].join("\n");
+    "登录码用于查看或修改自己的报名和队伍。不要发群或交给队友；邀请队友请分享入队码。",
+    "补发登录码后旧登录码将失效。"].join("\n");
   const url=URL.createObjectURL(new Blob([content],{type:"text/plain;charset=utf-8"}));
-  const link=document.createElement("a");link.href=url;link.download="宗师杯S2-私人回执-请勿公开.txt";link.click();
+  const link=document.createElement("a");link.href=url;link.download="宗师杯S2-登录码-请勿公开.txt";link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
