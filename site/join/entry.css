@@ -59,3 +59,17 @@
 .invite-chat-log span {white-space:pre-wrap}
 
 .account-card{border-color:#b8a572}.remember-choice{display:flex;align-items:center;gap:.6rem;margin-top:1rem}.remember-choice input{width:auto;min-height:1.1rem}#account,#recovery,#my-team{scroll-margin-top:5rem}#recovery li{margin-bottom:.6rem}
+.submission-feedback{border:2px solid #e5b75e;background:#2b2519;border-radius:10px;padding:1.2rem;margin:1rem 0 1.5rem;scroll-margin-top:5rem}
+.submission-feedback[data-kind=success]{border-color:#8cd5b0;background:#142e27}
+.submission-feedback h3{font-size:1.35rem;margin:0 0 .6rem}
+.submission-feedback p{font-size:1rem;line-height:1.65}
+.submission-feedback .entry-actions{gap:.75rem;margin-top:1rem}
+.submission-progress{position:fixed;inset:0;margin:auto;height:fit-content;z-index:9999;color:#f5f3eb;background:#101c2b;border:2px solid #e5bd70;border-radius:16px;padding:2rem;width:min(420px,calc(100% - 32px));text-align:center;box-sizing:border-box;box-shadow:0 0 0 100vmax #020812d9}
+.submission-progress:not([open]){display:none}
+.submission-progress::backdrop{background:#020812d9}
+.submission-progress h2{font-size:1.5rem;margin:1rem 0 .75rem}
+.submission-progress p{font-size:1rem;line-height:1.75}
+.submission-progress .entry-note{font-size:.9rem;color:#bbc8d5}
+.submission-spinner{display:inline-block;width:44px;height:44px;border:4px solid #52606f;border-top-color:#f1cd88;border-radius:50%;animation:submission-spin 1s linear infinite}
+@keyframes submission-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.submission-spinner{animation:none;border-top-color:#f1cd88}}

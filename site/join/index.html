@@ -10,9 +10,9 @@
   <meta name="description" content="宗师杯冬季赛报名、找队友、管理队伍和填写可参赛时间。">
   <link rel="icon" type="image/svg+xml" href="../assets/zongshi-logo.svg">
   <link rel="stylesheet" href="../assets/theme.css">
-  <link rel="stylesheet" href="./entry.css">
+  <link rel="stylesheet" href="./entry.css?v=20261204-confirmed">
   <link rel="stylesheet" href="../assets/site-brand.css">
-  <script type="module" src="./registration.js?v=20261204"></script>
+  <script type="module" src="./registration.js?v=20261204-confirmed"></script>
   <script src="./wechat-group.js" defer></script>
 </head>
 <body>
@@ -45,6 +45,15 @@
     <section aria-labelledby="enroll-title" id="enroll" class="entry-card">
       <h2 id="enroll-title">个人与队伍报名</h2>
       <p id="market-intent" class="entry-tip" hidden></p>
+      <section id="submission-feedback" class="submission-feedback" hidden aria-labelledby="submission-heading" aria-live="polite">
+        <h3 id="submission-heading" tabindex="-1"></h3>
+        <p id="submission-detail"></p>
+        <div id="pending-actions" class="entry-actions" hidden>
+          <button id="check-pending" class="entry-primary" type="button">查询报名结果</button>
+          <button id="backup-pending" class="entry-secondary" type="button">保存待确认报名备份</button>
+        </div>
+        <p id="pending-backup-status" class="entry-note" role="status"></p>
+      </section>
       <form id="entry-form" hidden>
         <fieldset><legend>报名方式</legend><div class="entry-routes">
           <label><input type="radio" name="route" value="solo" checked>个人找队<small>报名后可以申请入队或接收邀请</small></label>
@@ -109,7 +118,7 @@
           <button class="entry-secondary" id="copy-draft" type="button">复制报名草稿</button>
           <button class="entry-secondary" id="download-draft" type="button">下载报名草稿</button>
           <button class="entry-secondary" id="cancel-edit" type="button" hidden>返回我的报名</button></div>
-        <p class="entry-note">提交后请查看本页提示，并保存登录码。复制或下载草稿不算报名成功；提交不了时，可以把草稿私发工作人员核对。</p>
+        <p class="entry-note">请等到页面明确显示“报名成功”，再保存登录码。只填好表、下载草稿或看到“正在提交”，都不算报名成功。</p>
       </form>
       <noscript><p>请开启 JavaScript 使用报名表。也可从下方官方账号查看报名通知。</p></noscript>
       <p id="entry-result" role="status" aria-live="polite"></p>
@@ -124,6 +133,12 @@
       </div>
       <div id="clipboard-box" hidden><label>长按选择并复制<textarea id="clipboard-text" readonly></textarea></label></div>
     </section>
+    <dialog id="submission-progress" class="submission-progress" aria-labelledby="progress-heading" aria-describedby="progress-detail">
+      <span class="submission-spinner" aria-hidden="true"></span>
+      <h2 id="progress-heading">正在提交报名</h2>
+      <p id="progress-detail">正在等待服务器确认。请先不要关闭页面，也不要重复提交。</p>
+      <p class="entry-note">确认成功后，这里会显示报名结果和登录码。</p>
+    </dialog>
     <section aria-labelledby="my-team-title" id="my-team" class="entry-card" hidden>
       <h2 id="my-team-title">队长管理 · 我的队伍</h2><p>在这里查看队员、处理入队申请，也可以邀请个人选手。缺人时，打开“编辑队伍名单和招人要求”，勾选“在选手市场招募队员”。</p>
       <div class="entry-actions"><a href="#team-invitations">邀请个人参赛者</a><a href="../market.html">查看选手市场</a>

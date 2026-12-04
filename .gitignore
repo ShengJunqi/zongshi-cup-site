@@ -7,3 +7,4 @@ shots/_*
 site/_*
 src/__pycache__/
 data/__pycache__/
+node_modules/
