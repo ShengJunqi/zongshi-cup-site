@@ -2,6 +2,7 @@ import { createReceiptSession } from "./receipt-session.js?v=1";
 import { parseReceipt } from "./receipt-input.js?v=20261204";
 import { teamApi, teamIdPattern, playerLanes, universityYears, seatLabel } from "./registration-api.js?v=20261204";
 import { connectInvitations, useInvitationReceipt } from "./roster-invitations.js?v=20261204";
+import { submitOrRecover, submissionError } from "./submission-request.js?v=20261204-confirmed";
 
 const byId = id => document.getElementById(id);
 const form = byId("entry-form");
@@ -29,6 +30,42 @@ let confirmed = false;
 let current = null;
 let editing = false;
 let busy = false;
+let submissionInFlight = false;
+const progress = byId("submission-progress");
+
+function submissionFeedback(kind, title, detail) {
+  const panel = byId("submission-feedback");
+  panel.hidden = false;
+  panel.dataset.kind = kind;
+  byId("submission-heading").textContent = title;
+  byId("submission-detail").textContent = detail;
+  byId("pending-actions").hidden = confirmed || !receipt;
+}
+
+function startProgress(title) {
+  submissionInFlight = true;
+  byId("progress-heading").textContent = title;
+  form.setAttribute("aria-busy", "true");
+  if (typeof progress.showModal === "function") progress.showModal();
+  else progress.setAttribute("open", "");
+}
+
+function finishProgress() {
+  submissionInFlight = false;
+  form.removeAttribute("aria-busy");
+  if (typeof progress.close === "function") progress.close();
+  else progress.removeAttribute("open");
+  byId("submission-feedback").scrollIntoView({ block: "start" });
+  byId("submission-heading").focus({ preventScroll: true });
+}
+
+progress.addEventListener("cancel", event => { if (submissionInFlight) event.preventDefault(); });
+window.addEventListener("beforeunload", event => {
+  if (submissionInFlight || (receipt && !confirmed)) {
+    event.preventDefault();
+    event.returnValue = "";
+  }
+});
 
 function saved(key) {
   try { return JSON.parse(sessionStorage.getItem(key)); }
@@ -150,16 +187,16 @@ function fillForm(data) {
 }
 
 function showForm() {
-  byId("receipt-panel").hidden = !receipt;
-  byId("receipt").value = receipt;
-  lookup.elements.key.value = receipt;
-  byId("receipt-label").textContent = confirmed ? "登录码" : "登录码（报名结果待确认）";
-  byId("copy-key").textContent = confirmed ? "复制登录码" : "复制登录码";
+  byId("receipt-panel").hidden = !receipt || !confirmed;
+  byId("receipt").value = confirmed ? receipt : "";
+  lookup.elements.key.value = confirmed ? receipt : "";
+  byId("receipt-label").textContent = "登录码（查看或修改报名用，请保存）";
+  byId("copy-key").textContent = "复制登录码";
   byId("edit-entry").hidden = !current || editing;
   byId("cancel-edit").hidden = !editing;
   form.hidden = confirmed && !editing;
   for (const mode of form.querySelectorAll("[name=route]")) mode.disabled = editing;
-  byId("submit-entry").textContent = editing ? "保存个人资料" : "提交报名";
+  byId("submit-entry").textContent = editing ? "保存个人资料" : receipt && !confirmed ? "继续提交这份报名" : "提交报名";
   syncForm();
 }
 
@@ -234,6 +271,10 @@ function showState(state, key) {
   keep(pendingName, null);
   remember();
   showForm();
+  submissionFeedback("success", "已找到你的报名", state.captain
+    ? "请保存自己的登录码。邀请队员时，请把下方的入队码或入队链接私发给队友。"
+    : state.teamId ? "你已经加入队伍。请保存登录码，以后回来查看或修改报名。"
+      : "你的个人报名已登记。请保存登录码，接下来可以找队伍或查看邀请。");
   status.textContent = state.profile ? "报名已登记。请保存登录码，以后可以回来查看或修改。" : "已找到旧报名。点「补齐选手资料」补填学校、游戏 ID 和分路。";
   byId("edit-entry").textContent = state.profile ? "修改选手资料" : "补齐选手资料";
   const team = byId("team-result");
@@ -277,7 +318,7 @@ function showState(state, key) {
 connectInvitations(showState);
 
 async function action(button, feedback, task) {
-  if (busy) return;
+  if (busy) { feedback.textContent = "上一项操作还在处理，请稍等。"; return; }
   busy = true;
   if (button) button.disabled = true;
   feedback.textContent = "正在处理，请稍等…";
@@ -350,7 +391,7 @@ showForm();
 
 form.addEventListener("change", syncForm);
 form.elements.groupNickname.addEventListener("input", syncForm);
-form.addEventListener("submit", event => {
+form.addEventListener("submit", async event => {
   event.preventDefault();
   if (busy) return;
   const data = readDraft();
@@ -362,16 +403,56 @@ form.addEventListener("submit", event => {
   }
   keep(pendingName, data);
   showForm();
-  action(event.submitter, status, async () => {
-    if (hadReceipt && !editing) {
-      let existing;
-      try { existing = await teamApi("state", receipt, {}); }
-      catch (error) { if (error.status !== 404) throw error; }
-      if (existing?.profile) { showState(existing, receipt); return; }
-    }
-    showState(await teamApi("enroll", receipt, data), receipt);
-    if (marketTeam && !current.teamId) byId("find-team").scrollIntoView({ block: "start" });
-  });
+  const wasEditing = editing;
+  startProgress(wasEditing ? "正在保存修改" : "正在提交报名");
+  try {
+    await action(event.submitter, status, async () => {
+      try {
+        const state = await submitOrRecover(teamApi, receipt, data, { hadReceipt, editing: wasEditing });
+        showState(state, receipt);
+        submissionFeedback("success", wasEditing ? "修改已保存" : "报名成功", state.captain
+          ? "队伍已登记。先保存自己的登录码，再把下方的入队码或入队链接私发给队友。"
+          : state.teamId ? "你已正式加入队伍。请保存下方的登录码，以后可以查看或修改报名。"
+            : "个人报名已登记。请保存下方的登录码，接下来可以去选手市场找队伍。" );
+      } catch (error) {
+        const notice = submissionError(error, wasEditing);
+        submissionFeedback(notice.kind, notice.title, notice.detail);
+        throw error;
+      }
+    });
+  } finally { finishProgress(); }
+});
+
+byId("check-pending").addEventListener("click", async event => {
+  if (busy || !receipt || confirmed) return;
+  startProgress("正在查询报名结果");
+  try {
+    await action(event.currentTarget, status, async () => {
+      try {
+        showState(await teamApi("state", receipt, {}), receipt);
+        submissionFeedback("success", "已确认报名成功", "已找到你之前提交的报名，不需要重新报名。请保存下方的登录码。" );
+      } catch (error) {
+        submissionFeedback("unconfirmed", error.status === 404 ? "暂未查到报名记录" : "报名结果仍待确认", error.status === 404
+          ? "这次查询还没有找到已保存的报名。请保留当前资料，稍后再查；需要重试时，用下方“继续提交这份报名”，不要另外新建。"
+          : "暂时无法读取报名结果。请保存待确认报名备份，再联系工作人员核对；不要另外重新报名。" );
+        throw error;
+      }
+    });
+  } finally { finishProgress(); }
+});
+
+byId("backup-pending").addEventListener("click", () => {
+  if (!receipt || confirmed || busy) return;
+  const draft = saved(pendingName) || readDraft();
+  const content = ["宗师杯 S2 · 待确认报名备份（不是报名成功凭证，请勿公开）",
+    "服务器尚未确认报名成功。保留此文件，不要另外重新报名。",
+    "稍后可将此文件全文粘贴到官网登录框查询；查到报名后才算确认成功。",
+    "查询凭据：", receipt, "", formatDraft(draft)].join("\n");
+  const url = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url; link.download = "宗师杯S2-待确认报名备份-请勿公开.txt"; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  byId("pending-backup-status").textContent = "已发起下载，请确认文件已保存。这个备份不代表报名成功；微信中下载不了时，先用下方“复制报名草稿”保存资料。";
 });
 
 lookup.addEventListener("submit", event => {
@@ -425,6 +506,8 @@ byId("new-entry").addEventListener("click", () => {
   byId("lookup-form").hidden = false;
   byId("enroll-title").textContent = "个人与队伍报名";
   current = null;
+  byId("submission-feedback").hidden = true;
+  byId("pending-backup-status").textContent = "";
   useInvitationReceipt("");
   byId("invite-jump").hidden = true;
   byId("team-contacts").hidden = true;
@@ -440,7 +523,7 @@ byId("new-entry").addEventListener("click", () => {
 });
 
 byId("copy-key").addEventListener("click", async () => {
-  if (receipt && await copyText(receipt)) byId("copy-key").textContent = "已复制";
+  if (confirmed && receipt && await copyText(receipt)) byId("copy-key").textContent = "已复制";
 });
 
 byId("copy-draft").addEventListener("click", async () => {
@@ -503,7 +586,10 @@ if (confirmed && receipt) action(null, byId("lookup-result"), async () => {
     throw Error(error.message + " 请在上方用登录码重试；忘了或无法使用登录码时，点“忘了登录码？”联系工作人员。先不要重新报名。");
   }
 });
-else if (receipt) status.textContent = "已保留上次的登录码和草稿。请先登录查看报名结果；再次提交会继续使用同一个码。";
+else if (receipt) {
+  status.textContent = "上次提交的结果尚未确认。请先查询，不要另外重新报名。";
+  submissionFeedback("unconfirmed", "上次报名结果待确认", "请先点“查询报名结果”。要关闭页面，请先保存待确认报名备份；下方可以继续填写这份资料。" );
+}
 
 if (requestedTeam) {
   const note = byId("market-intent");
@@ -529,7 +615,7 @@ byId("logout-entry").addEventListener("click",()=>{
   location.replace(location.pathname+"#account");location.reload();
 });
 byId("download-receipt").addEventListener("click",()=>{
-  if(!receipt)return;
+  if(!receipt || !confirmed)return;
   const content=["宗师杯 S2 · 登录码（请勿公开）",current?.name||"",current?.team||"",receipt,
     "登录：https://shengjunqi.github.io/zongshi-cup-site/join/#account",
     "登录码用于查看或修改自己的报名和队伍。不要发群或交给队友；邀请队友请分享入队码。",
