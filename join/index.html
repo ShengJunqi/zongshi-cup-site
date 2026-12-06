@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="./entry.css?v=20261204-confirmed">
   <link rel="stylesheet" href="../assets/site-brand.css">
-  <script type="module" src="./registration.js?v=20261204-confirmed"></script>
+  <script type="module" src="./registration.js?v=20261206-relogin"></script>
   <script src="./wechat-group.js" defer></script>
 </head>
 <body>
@@ -32,14 +32,14 @@
     <section id="account" aria-labelledby="account-title" class="entry-card account-card">
       <h2 id="account-title">已报名？登录查看</h2>
       <p>用自己的登录码查看或修改报名。关闭网页不会退队，不用重新报名。</p>
-      <div id="account-current" hidden><p id="account-summary"></p><div class="entry-actions">
+      <div id="account-current" hidden><p id="account-summary" tabindex="-1"></p><div class="entry-actions">
         <a class="entry-primary" href="#enroll">我的报名</a><a class="entry-primary" id="captain-dashboard-link" href="#my-team" hidden>队长管理 · 找队友 / 入队申请</a>
         <a class="entry-secondary" href="#team-invitations">邀请与留言</a><button class="entry-secondary" id="refresh-account" type="button">刷新队伍状态</button>
         <button class="entry-secondary" id="logout-entry" type="button">退出登录</button></div></div>
       <form id="lookup-form" hidden novalidate><label>登录码<input name="key" type="password" maxlength="4096" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="粘贴 48 位登录码，也可以粘贴下载文件里的全部内容" aria-describedby="lookup-result"></label><button class="entry-primary" type="submit">登录查看报名</button></form>
       <label class="remember-choice"><input id="remember-device" type="checkbox"> 在这台设备上保持登录 30 天</label>
       <p class="entry-note" id="remember-status">公共电脑不要勾选。换设备仍需要登录码，请另外下载保存。</p>
-      <p id="lookup-result" role="status" aria-live="polite"></p>
+      <p id="lookup-result" tabindex="-1" role="status" aria-live="polite"></p>
       <div class="entry-actions"><a href="#recovery">忘了登录码？</a><a href="#enroll">第一次来，填写报名</a></div>
     </section>
     <section aria-labelledby="enroll-title" id="enroll" class="entry-card">

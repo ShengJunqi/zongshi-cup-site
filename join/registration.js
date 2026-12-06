@@ -3,6 +3,7 @@ import { parseReceipt } from "./receipt-input.js?v=20261204";
 import { teamApi, teamIdPattern, playerLanes, universityYears, seatLabel } from "./registration-api.js?v=20261204";
 import { connectInvitations, useInvitationReceipt } from "./roster-invitations.js?v=20261204";
 import { submitOrRecover, submissionError } from "./submission-request.js?v=20261204-confirmed";
+import { createLoginRequest } from "./login-request.js?v=20261206";
 
 const byId = id => document.getElementById(id);
 const form = byId("entry-form");
@@ -31,6 +32,7 @@ let current = null;
 let editing = false;
 let busy = false;
 let submissionInFlight = false;
+let returning = false;
 const progress = byId("submission-progress");
 
 function submissionFeedback(kind, title, detail) {
@@ -61,7 +63,7 @@ function finishProgress() {
 
 progress.addEventListener("cancel", event => { if (submissionInFlight) event.preventDefault(); });
 window.addEventListener("beforeunload", event => {
-  if (submissionInFlight || (receipt && !confirmed)) {
+  if (submissionInFlight || (receipt && !confirmed && !returning)) {
     event.preventDefault();
     event.returnValue = "";
   }
@@ -80,7 +82,7 @@ function keep(key, data) {
 }
 
 function remember() {
-  const persisted = receiptSession.save(receipt, confirmed, rememberDevice.checked);
+  const persisted = receiptSession.save(receipt, confirmed || returning, rememberDevice.checked);
   byId("remember-status").textContent = receipt && rememberDevice.checked
     ? persisted ? "已设置在这台设备上保持登录 30 天。也请下载登录码，换设备或清理浏览器后还用得上。" : "浏览器没有保存登录状态。请下载登录码，关闭页面后需要重新输入。"
     : "公共电脑不要勾选。换设备仍需要登录码，请另外下载保存。";
@@ -194,7 +196,7 @@ function showForm() {
   byId("copy-key").textContent = "复制登录码";
   byId("edit-entry").hidden = !current || editing;
   byId("cancel-edit").hidden = !editing;
-  form.hidden = confirmed && !editing;
+  form.hidden = (confirmed && !editing) || returning;
   for (const mode of form.querySelectorAll("[name=route]")) mode.disabled = editing;
   byId("submit-entry").textContent = editing ? "保存个人资料" : receipt && !confirmed ? "继续提交这份报名" : "提交报名";
   syncForm();
@@ -263,9 +265,11 @@ function showState(state, key) {
   confirmed = true;
   current = state;
   editing = false;
+  returning = false;
+  byId("account-title").textContent = "已登录 · 我的报名";
   byId("account-current").hidden = false;
   byId("lookup-form").hidden = true;
-  byId("account-summary").textContent = [state.name, state.team || "暂未加入队伍", state.captain ? "队长" : "选手"].join(" · ");
+  byId("account-summary").textContent = "当前登录：" + [state.name, state.team || "暂未加入队伍", state.captain ? "队长" : "选手"].join(" · ");
   byId("captain-dashboard-link").hidden = !state.captain;
   byId("enroll-title").textContent = "我的报名";
   keep(pendingName, null);
@@ -330,6 +334,40 @@ async function action(button, feedback, task) {
   }
 }
 
+const loginButton = lookup.querySelector('button[type="submit"]');
+const login = createLoginRequest(teamApi, {
+  start(automatic) {
+    busy = true;
+    loginButton.disabled = true;
+    loginButton.textContent = "正在登录…";
+    lookup.setAttribute("aria-busy", "true");
+    byId("account-title").textContent = automatic ? "正在恢复登录" : "正在登录";
+    byId("lookup-result").textContent = "正在读取你的报名，请稍等。不会重新提交报名。";
+  },
+  show: showState,
+  success(automatic) {
+    byId("lookup-result").textContent = "登录成功。下面可以打开我的报名；队长可以进入队长管理。";
+    if (!automatic) {
+      lookup.elements.key.blur();
+      byId("account").scrollIntoView({ block: "start" });
+      byId("account-summary").focus({ preventScroll: true });
+    }
+  },
+  failure(message, automatic) {
+    lookup.hidden = false;
+    byId("account-title").textContent = automatic ? "还没恢复登录，请重试" : "这次登录没有完成";
+    byId("lookup-result").textContent = message;
+    byId("account").scrollIntoView({ block: "start" });
+    byId("lookup-result").focus({ preventScroll: true });
+  },
+  finish() {
+    busy = false;
+    loginButton.disabled = false;
+    loginButton.textContent = "登录查看报名";
+    lookup.removeAttribute("aria-busy");
+  },
+});
+
 async function copyText(value) {
   try {
     await navigator.clipboard.writeText(value);
@@ -373,9 +411,9 @@ const stored = receiptSession.load();
 rememberDevice.checked = stored?.remembered === true;
 if (stored && receiptPattern.test(stored.key)) {
   receipt = stored.key;
-  confirmed = stored.confirmed === true;
+  returning = stored.confirmed === true;
 }
-if (!confirmed) fillForm(saved(pendingName));
+if (!returning) fillForm(saved(pendingName));
 if (fragment) {
   const invite = fragment[1].toUpperCase();
   form.elements.route.value = "member";
@@ -388,6 +426,7 @@ if (fragment) {
 }
 lookup.hidden = false;
 showForm();
+if (returning) lookup.elements.key.value = receipt;
 
 form.addEventListener("change", syncForm);
 form.elements.groupNickname.addEventListener("input", syncForm);
@@ -458,16 +497,13 @@ byId("backup-pending").addEventListener("click", () => {
 lookup.addEventListener("submit", event => {
   event.preventDefault();
   const result = byId("lookup-result");
+  if (busy) { result.textContent = "正在处理上一项操作，请稍等。"; return; }
   let key;
   try { key = parseReceipt(lookup.elements.key.value); }
   catch (error) { result.textContent = error.message; return; }
   lookup.elements.key.value = key;
   if (receipt && receipt !== key && !confirm("请先保存当前登录码。要切换到另一位选手的报名吗？")) return;
-  action(event.submitter, result, async () => {
-    showState(await teamApi("state", key, {}), key);
-    result.textContent = "已打开你的报名。";
-    byId("enroll").scrollIntoView({ block: "start" });
-  });
+  void login(key);
 });
 
 lookup.elements.key.addEventListener("paste", event => {
@@ -506,6 +542,8 @@ byId("new-entry").addEventListener("click", () => {
   byId("lookup-form").hidden = false;
   byId("enroll-title").textContent = "个人与队伍报名";
   current = null;
+  returning = false;
+  byId("account-title").textContent = "已报过名？登录查看";
   byId("submission-feedback").hidden = true;
   byId("pending-backup-status").textContent = "";
   useInvitationReceipt("");
@@ -577,15 +615,7 @@ byId("apply-selected").addEventListener("click", event => {
   });
 });
 
-if (confirmed && receipt) action(null, byId("lookup-result"), async () => {
-  try {
-    showState(await teamApi("state", receipt, {}), receipt);
-    byId("lookup-result").textContent = "已登录，下面可以查看或修改报名。";
-  } catch (error) {
-    lookup.hidden = false;
-    throw Error(error.message + " 请在上方用登录码重试；忘了或无法使用登录码时，点“忘了登录码？”联系工作人员。先不要重新报名。");
-  }
-});
+if (returning && receipt) void login(receipt, true);
 else if (receipt) {
   status.textContent = "上次提交的结果尚未确认。请先查询，不要另外重新报名。";
   submissionFeedback("unconfirmed", "上次报名结果待确认", "请先点“查询报名结果”。要关闭页面，请先保存待确认报名备份；下方可以继续填写这份资料。" );
